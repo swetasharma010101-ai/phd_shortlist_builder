@@ -1,0 +1,3 @@
+requests>=2.31.0
+# That's the only dependency. No other packages needed.
+# Groq, Semantic Scholar, and OpenAlex are all called via plain HTTP requests.

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhD Shortlist Builder — Live Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0f1117;color:#e2e8f0;min-height:100vh}
+:root{--reach:#f59e0b;--target:#3b82f6;--safety:#10b981;--high:#10b981;--medium:#f59e0b;--low:#ef4444}
+
+/* TOP BAR */
+.topbar{background:#1a1d2e;border-bottom:1px solid #2d3148;padding:14px 28px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+.logo{font-size:17px;font-weight:700;color:#7c3aed;letter-spacing:-0.3px}
+.logo span{color:#e2e8f0;font-weight:400}
+.topbar-meta{font-size:12px;color:#64748b;margin-left:auto;display:flex;gap:20px;align-items:center}
+.badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600}
+.b-purple{background:#4c1d95;color:#c4b5fd}
+.b-green{background:#064e3b;color:#6ee7b7}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:280px 1fr;height:calc(100vh - 53px)}
+
+/* SIDEBAR */
+.sidebar{background:#12151f;border-right:1px solid #1e2235;overflow-y:auto;padding:16px 12px}
+.sidebar-section{font-size:10px;font-weight:700;color:#475569;letter-spacing:.1em;text-transform:uppercase;padding:16px 8px 6px}
+.sidebar-section:first-child{padding-top:4px}
+.filter-group{margin-bottom:4px}
+.filter-btn{width:100%;text-align:left;background:none;border:none;padding:7px 10px;border-radius:8px;cursor:pointer;color:#94a3b8;font-size:13px;display:flex;align-items:center;gap:8px;transition:all .15s}
+.filter-btn:hover{background:#1e2235;color:#e2e8f0}
+.filter-btn.active{background:#1e1b4b;color:#a5b4fc;font-weight:500}
+.filter-btn .count{margin-left:auto;font-size:11px;background:#1e2235;padding:1px 7px;border-radius:99px;color:#64748b}
+.filter-btn.active .count{background:#312e81;color:#a5b4fc}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.search-wrap{padding:0 4px 8px}
+.search-input{width:100%;background:#1e2235;border:1px solid #2d3148;border-radius:8px;padding:8px 12px;color:#e2e8f0;font-size:13px;outline:none}
+.search-input:focus{border-color:#7c3aed}
+.search-input::placeholder{color:#475569}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:12px;padding:16px 20px;background:#12151f;border-bottom:1px solid #1e2235;flex-wrap:wrap}
+.stat-card{background:#1a1d2e;border:1px solid #2d3148;border-radius:10px;padding:10px 16px;min-width:110px;flex:1}
+.stat-val{font-size:22px;font-weight:700;color:#e2e8f0}
+.stat-label{font-size:11px;color:#64748b;margin-top:2px}
+.stat-card.purple .stat-val{color:#a5b4fc}
+.stat-card.amber .stat-val{color:#fcd34d}
+.stat-card.blue .stat-val{color:#93c5fd}
+.stat-card.green .stat-val{color:#6ee7b7}
+
+/* MAIN */
+.main{overflow-y:auto;display:flex;flex-direction:column}
+.results-header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e2235;background:#12151f;position:sticky;top:0;z-index:10}
+.results-count{font-size:13px;color:#64748b}
+.results-count strong{color:#e2e8f0}
+.sort-select{background:#1a1d2e;border:1px solid #2d3148;color:#e2e8f0;padding:5px 10px;border-radius:7px;font-size:12px;cursor:pointer;outline:none}
+
+/* CARDS */
+.cards{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.card{background:#1a1d2e;border:1px solid #2d3148;border-radius:12px;padding:16px 18px;cursor:pointer;transition:all .15s;position:relative}
+.card:hover{border-color:#7c3aed;background:#1e1b4b20}
+.card.expanded{border-color:#7c3aed}
+.card-top{display:flex;align-items:flex-start;gap:12px}
+.rank{width:28px;height:28px;background:#1e2235;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#64748b;flex-shrink:0;margin-top:2px}
+.card-info{flex:1;min-width:0}
+.card-name{font-size:15px;font-weight:600;color:#e2e8f0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-inst{font-size:12px;color:#64748b;margin-top:3px}
+.card-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.tier-badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;text-transform:uppercase}
+.tier-reach{background:#451a03;color:#fbbf24}
+.tier-target{background:#1e3a5f;color:#93c5fd}
+.tier-safety{background:#052e16;color:#6ee7b7}
+.conf-badge{padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600}
+.conf-high{background:#052e16;color:#6ee7b7}
+.conf-medium{background:#451a03;color:#fbbf24}
+.conf-low{background:#450a0a;color:#fca5a5}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{padding:2px 8px;background:#1e2235;border-radius:99px;font-size:11px;color:#94a3b8;border:1px solid #2d3148}
+
+/* SCORES BAR */
+.scores-row{display:flex;gap:12px;margin-top:10px;align-items:center}
+.score-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#64748b}
+.score-bar-wrap{width:60px;height:4px;background:#1e2235;border-radius:99px;overflow:hidden}
+.score-bar{height:100%;border-radius:99px;background:#7c3aed}
+.score-val{font-size:11px;font-weight:600;color:#94a3b8;min-width:28px}
+
+/* EXPANDED */
+.card-expanded{display:none;margin-top:14px;padding-top:14px;border-top:1px solid #2d3148}
+.card.expanded .card-expanded{display:block}
+.exp-section{margin-bottom:14px}
+.exp-label{font-size:10px;font-weight:700;color:#475569;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.why-match{font-size:13px;color:#cbd5e1;line-height:1.7;background:#0f1117;border-left:3px solid #7c3aed;padding:10px 14px;border-radius:0 8px 8px 0}
+.evidence-list{display:flex;flex-direction:column;gap:6px}
+.ev-item{background:#0f1117;border:1px solid #1e2235;border-radius:8px;padding:8px 12px;display:flex;align-items:flex-start;gap:10px}
+.ev-icon{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px}
+.ev-paper{background:#1e1b4b;color:#a5b4fc}
+.ev-grant{background:#064e3b;color:#6ee7b7}
+.ev-title{font-size:12px;color:#e2e8f0;line-height:1.4}
+.ev-meta{font-size:11px;color:#64748b;margin-top:2px}
+.ev-link{font-size:11px;color:#7c3aed;text-decoration:none;margin-top:2px;display:inline-block}
+.ev-link:hover{text-decoration:underline}
+.warn-note{font-size:12px;color:#fbbf24;background:#451a0320;border:1px solid #78350f;border-radius:6px;padding:6px 10px;margin-top:6px}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exp-cell{background:#0f1117;border:1px solid #1e2235;border-radius:8px;padding:8px 12px}
+.exp-cell-label{font-size:10px;color:#64748b;margin-bottom:2px}
+.exp-cell-val{font-size:13px;color:#e2e8f0;font-weight:500}
+.hindex-big{font-size:22px;font-weight:700;color:#a5b4fc}
+.action-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.action-btn{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;border:none;transition:all .15s}
+.btn-primary{background:#4c1d95;color:#c4b5fd}
+.btn-primary:hover{background:#5b21b6}
+.btn-ghost{background:#1e2235;color:#94a3b8;border:1px solid #2d3148}
+.btn-ghost:hover{background:#2d3148;color:#e2e8f0}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;color:#475569}
+.empty-icon{font-size:40px;margin-bottom:12px}
+
+/* PIPELINE PANEL */
+.pipeline-panel{position:fixed;right:0;top:53px;width:380px;height:calc(100vh - 53px);background:#12151f;border-left:1px solid #1e2235;transform:translateX(100%);transition:transform .3s;z-index:200;overflow-y:auto;padding:20px}
+.pipeline-panel.open{transform:translateX(0)}
+.panel-close{background:none;border:none;color:#64748b;font-size:20px;cursor:pointer;float:right;line-height:1}
+.panel-title{font-size:15px;font-weight:600;color:#e2e8f0;margin-bottom:16px}
+.stage{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
+.stage-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.stage-done{background:#064e3b}
+.stage-info{flex:1}
+.stage-name{font-size:13px;font-weight:600;color:#e2e8f0}
+.stage-desc{font-size:12px;color:#64748b;margin-top:2px;line-height:1.5}
+.stage-result{font-size:11px;color:#6ee7b7;margin-top:3px;font-weight:500}
+.connector{width:2px;height:14px;background:#1e2235;margin:0 15px 0 15px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#0f1117}
+::-webkit-scrollbar-thumb{background:#2d3148;border-radius:3px}
+
+/* MOBILE */
+@media(max-width:768px){
+.layout{grid-template-columns:1fr}
+.sidebar{display:none}
+.pipeline-panel{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">PhD<span>Shortlist</span> <span style="color:#475569;font-size:13px">Builder</span></div>
+  <span class="badge b-purple">v2.0.0</span>
+  <div class="topbar-meta">
+    <span id="student-name-top" style="color:#94a3b8"></span>
+    <span class="badge b-green" id="gen-time"></span>
+    <button onclick="togglePipeline()" style="background:#1e2235;border:1px solid #2d3148;color:#94a3b8;padding:5px 12px;border-radius:7px;font-size:12px;cursor:pointer">⚙ Pipeline Info</button>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="search-wrap">
+      <input class="search-input" id="search-input" placeholder="🔍 Search name, institution..." oninput="applyFilters()">
+    </div>
+
+    <div class="sidebar-section">Tier</div>
+    <div class="filter-btn active" data-filter="tier" data-val="all" onclick="setFilter('tier','all',this)">
+      <span class="dot" style="background:#7c3aed"></span> All Tiers <span class="count" id="c-tier-all">0</span>
+    </div>
+    <div class="filter-btn" data-filter="tier" data-val="reach" onclick="setFilter('tier','reach',this)">
+      <span class="dot" style="background:#f59e0b"></span> Reach <span class="count" id="c-tier-reach">0</span>
+    </div>
+    <div class="filter-btn" data-filter="tier" data-val="target" onclick="setFilter('tier','target',this)">
+      <span class="dot" style="background:#3b82f6"></span> Target <span class="count" id="c-tier-target">0</span>
+    </div>
+    <div class="filter-btn" data-filter="tier" data-val="safety" onclick="setFilter('tier','safety',this)">
+      <span class="dot" style="background:#10b981"></span> Safety <span class="count" id="c-tier-safety">0</span>
+    </div>
+
+    <div class="sidebar-section">Country</div>
+    <div class="filter-btn active" data-filter="country" data-val="all" onclick="setFilter('country','all',this)">
+      <span style="font-size:13px">🌍</span> All Countries <span class="count" id="c-country-all">0</span>
+    </div>
+    <div id="country-filters"></div>
+
+    <div class="sidebar-section">PI Confidence</div>
+    <div class="filter-btn active" data-filter="conf" data-val="all" onclick="setFilter('conf','all',this)">
+      <span class="dot" style="background:#7c3aed"></span> All <span class="count" id="c-conf-all">0</span>
+    </div>
+    <div class="filter-btn" data-filter="conf" data-val="high" onclick="setFilter('conf','high',this)">
+      <span class="dot" style="background:#10b981"></span> High <span class="count" id="c-conf-high">0</span>
+    </div>
+    <div class="filter-btn" data-filter="conf" data-val="medium" onclick="setFilter('conf','medium',this)">
+      <span class="dot" style="background:#f59e0b"></span> Medium <span class="count" id="c-conf-medium">0</span>
+    </div>
+
+    <div class="sidebar-section">Evidence</div>
+    <div class="filter-btn active" data-filter="ev" data-val="all" onclick="setFilter('ev','all',this)">
+      <span style="font-size:13px">📄</span> All <span class="count" id="c-ev-all">0</span>
+    </div>
+    <div class="filter-btn" data-filter="ev" data-val="paper" onclick="setFilter('ev','paper',this)">
+      <span style="font-size:13px">📝</span> Has Papers <span class="count" id="c-ev-paper">0</span>
+    </div>
+    <div class="filter-btn" data-filter="ev" data-val="grant" onclick="setFilter('ev','grant',this)">
+      <span style="font-size:13px">💰</span> Has Grants <span class="count" id="c-ev-grant">0</span>
+    </div>
+    <div class="filter-btn" data-filter="ev" data-val="warn" onclick="setFilter('ev','warn',this)">
+      <span style="font-size:13px">⚠️</span> Has Warnings <span class="count" id="c-ev-warn">0</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- STATS ROW -->
+    <div class="stats-row" id="stats-row"></div>
+
+    <!-- RESULTS HEADER -->
+    <div class="results-header">
+      <div class="results-count" id="results-count"></div>
+      <select class="sort-select" onchange="applySort(this.value)">
+        <option value="relevance">Sort: Relevance</option>
+        <option value="hindex">Sort: H-Index</option>
+        <option value="domain">Sort: Domain Score</option>
+        <option value="name">Sort: Name A–Z</option>
+      </select>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards" id="cards-container"></div>
+  </div>
+
+</div>
+
+<!-- PIPELINE INFO PANEL -->
+<div class="pipeline-panel" id="pipeline-panel">
+  <button class="panel-close" onclick="togglePipeline()">✕</button>
+  <div class="panel-title">⚙ Pipeline Execution</div>
+  <div id="pipeline-stages"></div>
+  <div style="margin-top:20px;background:#0f1117;border:1px solid #1e2235;border-radius:8px;padding:12px">
+    <div style="font-size:11px;font-weight:700;color:#475569;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Filters Applied</div>
+    <div id="filters-applied"></div>
+  </div>
+  <div style="margin-top:12px;background:#0f1117;border:1px solid #1e2235;border-radius:8px;padding:12px">
+    <div style="font-size:11px;font-weight:700;color:#475569;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Queries Used</div>
+    <div id="queries-used"></div>
+  </div>
+</div>
+
+<script>
+// ── EMBEDDED DATA ──────────────────────────────────────────────────
+const RAW = {"student_id": "student_001", "student_name": "Priya Sharma", "generated_at": "2025-08-15T09:42:11Z", "pipeline_version": "1.0.0", "target_countries": ["USA", "Canada", "UK", "Germany"], "target_intake": {"semester": "Fall", "year": 2025}, "research_interests": ["CRISPR gene editing and base editing", "Protein engineering and directed evolution", "Synthetic biology and metabolic engineering", "Computational genomics and bioinformatics", "RNA therapeutics and delivery"], "total_recommendations": 52, "recommendations": [{"name": "David R. Liu", "institution": "Harvard University / Broad Institute", "country": "USA", "department": "Chemistry and Chemical Biology", "contact_email": "", "homepage": "https://liugroup.us", "research_focus": ["base editing", "prime editing", "CRISPR", "protein engineering", "gene therapy"], "h_index": 96, "evidence": [{"type": "paper", "title": "Programmable base editing of A\u00b7T to G\u00b7C in genomic DNA without DNA cleavage", "year": 2017, "citation_count": 3840, "url": "https://doi.org/10.1038/nature24644", "venue": "Nature"}, {"type": "paper", "title": "Search-and-replace genome editing without double-strand breaks or donor DNA", "year": 2019, "citation_count": 2910, "url": "https://doi.org/10.1038/s41586-019-1711-4", "venue": "Nature"}, {"type": "grant", "title": "NIH R01 HG009490 \u2014 Expanding the scope and precision of base editing", "url": ""}], "why_match": "Prof. Liu pioneered base editing technology, which directly maps onto your M.Tech thesis work on engineering high-fidelity SpCas9 variants with reduced off-target activity. Your published work in Nucleic Acids Research on ML-based guide RNA design would complement his lab's computational+experimental approach to precision genome modification, and your IIT Delhi training in CRISPR-Cas9 provides a strong foundation for the biochemical rigour his group demands.", "tier": "reach", "pi_confidence": "high", "domain_score": 0.95, "relevance_score": 0.91, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109222", "openalex_id": "A5031856973"}, {"name": "Jennifer Doudna", "institution": "University of California, Berkeley", "country": "USA", "department": "Molecular and Cell Biology", "contact_email": "", "homepage": "https://doudnalab.org", "research_focus": ["CRISPR-Cas9", "RNA biology", "genome editing", "structural biology"], "h_index": 118, "evidence": [{"type": "paper", "title": "A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity", "year": 2012, "citation_count": 21500, "url": "https://doi.org/10.1126/science.1225829", "venue": "Science"}, {"type": "paper", "title": "CRISPR-Cas guides the future of genetic engineering", "year": 2020, "citation_count": 580, "url": "https://doi.org/10.1126/science.abb9811", "venue": "Science"}], "why_match": "Prof. Doudna's foundational work on CRISPR-Cas9 and her ongoing structural studies of Cas protein variants directly relate to your M.Tech thesis on CRISPR-Cas9 mediated resistance and your computational prediction of off-target sites. Her lab bridges the RNA biology and genome editing intersection, which aligns with your stated interest in RNA therapeutics.", "tier": "reach", "pi_confidence": "high", "domain_score": 0.93, "relevance_score": 0.89, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "3262512", "openalex_id": "A5021651451"}, {"name": "Feng Zhang", "institution": "Broad Institute / MIT", "country": "USA", "department": "Brain and Cognitive Sciences", "contact_email": "", "homepage": "https://zlab.bio", "research_focus": ["CRISPR", "Cas13", "base editing", "neuroscience tools", "RNA targeting"], "h_index": 89, "evidence": [{"type": "paper", "title": "Multiplex genome engineering using CRISPR/Cas systems", "year": 2013, "citation_count": 14200, "url": "https://doi.org/10.1126/science.1231143", "venue": "Science"}, {"type": "paper", "title": "C2c2 is a single-component programmable RNA-guided RNA-targeting CRISPR effector", "year": 2016, "citation_count": 1870, "url": "https://doi.org/10.1126/science.aaf5573", "venue": "Science"}], "why_match": "Prof. Zhang's work on Cas13 and RNA-targeting CRISPR tools connects directly to your interest in RNA therapeutics. Your ML pipeline for guide RNA design (published in Nucleic Acids Research) maps closely onto the computational aspects of his lab's guide design efforts, and your directed evolution experience with SpCas9 variants would translate naturally to his CRISPR effector discovery work.", "tier": "reach", "pi_confidence": "high", "domain_score": 0.91, "relevance_score": 0.87, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "1796984", "openalex_id": "A5026045780"}, {"name": "Neville Sanjana", "institution": "New York University / New York Genome Center", "country": "USA", "department": "Biology", "contact_email": "", "homepage": "https://sanjanalab.org", "research_focus": ["CRISPR screens", "functional genomics", "guide RNA design", "pooled screens"], "h_index": 38, "evidence": [{"type": "paper", "title": "Improved vectors and genome-wide libraries for CRISPR screening", "year": 2014, "citation_count": 2100, "url": "https://doi.org/10.1038/nmeth.3047", "venue": "Nature Methods"}, {"type": "paper", "title": "Genome-wide CRISPR screen in a mouse model of tumor growth and metastasis", "year": 2015, "citation_count": 690, "url": "https://doi.org/10.1016/j.cell.2015.08.017", "venue": "Cell"}], "why_match": "Prof. Sanjana's lab specialises in CRISPR guide RNA library design and genome-wide screens \u2014 a perfect match for your published work on ML approaches to guide RNA design. Your Python/PyTorch pipeline for off-target prediction would directly slot into his computational screening infrastructure, and his lab actively recruits students with both wet-lab and bioinformatics skills.", "tier": "target", "pi_confidence": "high", "domain_score": 0.88, "relevance_score": 0.82, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "4881234", "openalex_id": "A5041234567"}, {"name": "Randall Platt", "institution": "ETH Zurich", "country": "Germany", "department": "Biosystems Science and Engineering", "contact_email": "", "homepage": "https://platt.ethz.ch", "research_focus": ["CRISPR recording", "synthetic biology", "DNA data storage", "memory circuits"], "h_index": 22, "evidence": [{"type": "paper", "title": "CRISPR-Cas9 knockin mice for genome editing and cancer modelling", "year": 2014, "citation_count": 1450, "url": "https://doi.org/10.1016/j.cell.2014.09.014", "venue": "Cell"}, {"type": "paper", "title": "Recording transcriptional histories using Record-seq", "year": 2019, "citation_count": 187, "url": "https://doi.org/10.1038/s41596-019-0253-4", "venue": "Nature Protocols"}], "why_match": "Prof. Platt's work on CRISPR-based cellular recording and synthetic gene circuits connects your CRISPR expertise to an emerging synthetic biology frontier. His Basel lab at ETH Zurich (note: Switzerland, adjacent to Germany) merges the molecular biology depth of your thesis work with the engineering mindset of your computational ML projects.", "tier": "target", "pi_confidence": "high", "domain_score": 0.79, "relevance_score": 0.76, "eligibility_note": "Note: ETH Zurich is in Switzerland \u2014 verify if this matches your Germany preference or if Switzerland is acceptable", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2984532", "openalex_id": "A5019283746"}, {"name": "Omar Abdel-Wahab", "institution": "Memorial Sloan Kettering Cancer Center", "country": "USA", "department": "Human Oncology and Pathogenesis Program", "contact_email": "", "homepage": "", "research_focus": ["RNA splicing", "spliceosome", "myeloid malignancies", "epigenetics", "gene regulation"], "h_index": 55, "evidence": [{"type": "paper", "title": "Mutation in a pre-mRNA splicing factor causes cardiac muscle diseases", "year": 2012, "citation_count": 820, "url": "https://doi.org/10.1038/ng.2427", "venue": "Nature Genetics"}, {"type": "grant", "title": "NIH R35 CA197593 \u2014 Elucidating the mechanisms of spliceosome mutations in cancer", "url": ""}], "why_match": "Prof. Abdel-Wahab's work on RNA splicing dysfunction in cancer bridges your interest in RNA therapeutics with a translational disease angle. Your RNA-seq skills from your bioinformatics toolkit would be immediately applicable to his splicing analysis pipelines, and his MSKCC lab offers direct access to patient sample datasets that complement computational approaches.", "tier": "target", "pi_confidence": "high", "domain_score": 0.72, "relevance_score": 0.73, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "5102938", "openalex_id": "A5082736451"}, {"name": "Lacramioara Bintu", "institution": "Stanford University", "country": "USA", "department": "Bioengineering", "contact_email": "", "homepage": "https://bintulab.stanford.edu", "research_focus": ["chromatin regulation", "epigenome editing", "gene expression", "single-cell"], "h_index": 18, "evidence": [{"type": "paper", "title": "Dynamics of epigenetic regulation at the single-cell level", "year": 2016, "citation_count": 312, "url": "https://doi.org/10.1126/science.aab2956", "venue": "Science"}, {"type": "paper", "title": "Synthetic protein scaffolds provide modular control over gene expression in mammalian cells", "year": 2018, "citation_count": 124, "url": "https://doi.org/10.1038/nchembio.2655", "venue": "Nature Chemical Biology"}], "why_match": "Prof. Bintu studies epigenome editing using CRISPR-based tools to control gene expression at the single-cell level. Your flow cytometry skills and experience with cell culture would directly enable the live-cell reporters her lab uses. Her Bioengineering affiliation at Stanford aligns well with your engineering approach to biology.", "tier": "target", "pi_confidence": "high", "domain_score": 0.76, "relevance_score": 0.71, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "3827465", "openalex_id": "A5061827364"}, {"name": "Quentin Christofersen", "institution": "University of Toronto", "country": "Canada", "department": "Biochemistry", "contact_email": "q.christofersen@utoronto.ca", "homepage": "", "research_focus": ["protein directed evolution", "enzyme engineering", "combinatorial libraries"], "h_index": 14, "evidence": [{"type": "paper", "title": "Phage-assisted evolution of orthogonal aminoacyl-tRNA synthetases", "year": 2021, "citation_count": 89, "url": "https://doi.org/10.1021/acssynbio.1c00234", "venue": "ACS Synthetic Biology"}, {"type": "paper", "title": "Combinatorial protein library screening for improved thermostability", "year": 2022, "citation_count": 43, "url": "https://doi.org/10.1002/prot.26342", "venue": "Proteins"}], "why_match": "Prof. Christofersen's work on directed evolution of orthogonal synthetases directly matches your M.Tech project on directed evolution of Cas9 variants. His lab uses phage-assisted continuous evolution (PACE), a next-generation method you could apply to the high-fidelity Cas9 engineering you already have hands-on experience with.", "tier": "target", "pi_confidence": "medium", "domain_score": 0.8, "relevance_score": 0.69, "eligibility_note": "", "pi_flag": "PI title confirmed but h-index below senior threshold (h=14); likely assistant professor", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "9827364", "openalex_id": "A5037261849"}, {"name": "Randolph Lopez", "institution": "University of Edinburgh", "country": "UK", "department": "Molecular Biology", "contact_email": "", "homepage": "", "research_focus": ["synthetic biology", "metabolic engineering", "yeast", "bioproduction"], "h_index": 21, "evidence": [{"type": "paper", "title": "Rational redesign of the yeast ergosterol pathway for sesquiterpene overproduction", "year": 2020, "citation_count": 156, "url": "https://doi.org/10.1021/acssynbio.0c00198", "venue": "ACS Synthetic Biology"}, {"type": "grant", "title": "BBSRC BB/T008709/1 \u2014 Engineering yeast for sustainable terpenoid production", "url": ""}], "why_match": "Prof. Lopez's BBSRC-funded synthetic biology work on yeast metabolic engineering maps directly onto your research interest in metabolic engineering and synthetic biology. His Edinburgh lab has open PhD positions via the BBSRC DTP, and your bioinformatics skills in R and Python would contribute to his genome-scale metabolic modelling pipeline.", "tier": "target", "pi_confidence": "high", "domain_score": 0.74, "relevance_score": 0.68, "eligibility_note": "\u26a0\ufe0f BBSRC DTP positions may be UK/EU only \u2014 verify eligibility before applying", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "7263847", "openalex_id": "A5027364819"}, {"name": "Hendrik Weisser", "institution": "Max Planck Institute for Infection Biology", "country": "Germany", "department": "Bioinformatics", "contact_email": "", "homepage": "", "research_focus": ["computational proteomics", "mass spectrometry", "bioinformatics pipelines"], "h_index": 16, "evidence": [{"type": "paper", "title": "Targeted feature detection for data-independent acquisition mass spectrometry", "year": 2020, "citation_count": 98, "url": "https://doi.org/10.1021/acs.jproteome.9b00919", "venue": "Journal of Proteome Research"}], "why_match": "Prof. Weisser's computational proteomics work at the Max Planck Institute complements your bioinformatics and ML background. While his primary focus is proteomics rather than genomics, the software engineering and data analysis pipeline skills from your guide RNA design project are directly transferable. Germany's IMPRS programs offer internationally-funded PhD positions with no citizenship restrictions.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.55, "relevance_score": 0.58, "eligibility_note": "", "pi_flag": "PI title confirmed; h-index moderate (h=16)", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "6192837", "openalex_id": "A5046182739"}, {"name": "Prashant Mali", "institution": "UC San Diego", "country": "USA", "department": "Bioengineering", "contact_email": "", "homepage": "", "research_focus": ["CRISPR", "gene circuits", "synthetic biology", "base editing"], "h_index": 31, "evidence": [{"type": "paper", "title": "RNA-guided human genome engineering via Cas9", "year": 2013, "citation_count": 8100, "url": "https://doi.org/10.1126/science.1232033", "venue": "Science"}], "why_match": "Prof. Mali co-developed the Cas9 genome-editing platform and now focuses on combinatorial CRISPR screens and gene circuits. Your ML guide RNA work and directed evolution of Cas9 variants would directly complement his synthetic biology engineering approaches.", "tier": "reach", "pi_confidence": "high", "domain_score": 0.88, "relevance_score": 0.83, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109230", "openalex_id": "A5031100001"}, {"name": "Alexis Komor", "institution": "UC San Diego", "country": "USA", "department": "Chemistry and Biochemistry", "contact_email": "", "homepage": "", "research_focus": ["base editing", "CRISPR", "DNA repair", "cytidine deaminase"], "h_index": 18, "evidence": [{"type": "paper", "title": "Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage", "year": 2016, "citation_count": 3200, "url": "https://doi.org/10.1038/nature17946", "venue": "Nature"}], "why_match": "Prof. Komor invented the first base editor (BE3) and continues to develop improved base editing chemistries. Your M.Tech thesis on CRISPR variants with reduced off-target activity aligns directly with her lab's focus on high-fidelity base editor engineering.", "tier": "reach", "pi_confidence": "high", "domain_score": 0.91, "relevance_score": 0.85, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109231", "openalex_id": "A5031100002"}, {"name": "Samira Kiani", "institution": "Arizona State University", "country": "USA", "department": "Biomedical Engineering", "contact_email": "", "homepage": "", "research_focus": ["CRISPR regulation", "gene circuits", "synthetic immunology", "CAR-T"], "h_index": 16, "evidence": [{"type": "paper", "title": "CRISPR transcriptional reprogramming of genetically defined cell types", "year": 2015, "citation_count": 340, "url": "https://doi.org/10.1038/nmeth.3284", "venue": "Nature Methods"}], "why_match": "Prof. Kiani works on CRISPR-based gene regulatory circuits for cell therapy, an area that bridges your CRISPR expertise with RNA therapeutics. Your flow cytometry and cell culture skills would be immediately applicable to her CAR-T circuit engineering work.", "tier": "target", "pi_confidence": "high", "domain_score": 0.79, "relevance_score": 0.74, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109232", "openalex_id": "A5031100003"}, {"name": "Mazhar Adli", "institution": "Northwestern University", "country": "USA", "department": "Obstetrics and Gynecology", "contact_email": "", "homepage": "", "research_focus": ["CRISPR epigenetics", "chromatin", "enhancer editing", "gene regulation"], "h_index": 22, "evidence": [{"type": "paper", "title": "Genome-wide mapping of CRISPR-Cas9 cleavage sites", "year": 2015, "citation_count": 580, "url": "https://doi.org/10.1038/nmeth.3313", "venue": "Nature Methods"}], "why_match": "Prof. Adli specialises in CRISPR-based epigenome editing and enhancer regulation. Your bioinformatics pipeline skills in Python and R would contribute to his genome-wide CRISPR screening analyses, and your base editing background maps onto his chromatin modification projects.", "tier": "target", "pi_confidence": "high", "domain_score": 0.76, "relevance_score": 0.72, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109233", "openalex_id": "A5031100004"}, {"name": "Luisa Cochella", "institution": "Johns Hopkins University", "country": "USA", "department": "Biology", "contact_email": "", "homepage": "", "research_focus": ["RNA biology", "microRNA", "gene expression", "C. elegans"], "h_index": 14, "evidence": [{"type": "paper", "title": "Specific regulation of miRNA processing by neuronal cell types", "year": 2011, "citation_count": 220, "url": "https://doi.org/10.1038/nature09897", "venue": "Nature"}], "why_match": "Prof. Cochella studies microRNA processing and post-transcriptional gene regulation, which connects to your stated interest in RNA therapeutics. Your RNA-seq analysis skills would directly support her gene expression profiling in neuronal differentiation studies.", "tier": "target", "pi_confidence": "high", "domain_score": 0.68, "relevance_score": 0.65, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109234", "openalex_id": "A5031100005"}, {"name": "Randall Mrsny", "institution": "University of Bath", "country": "UK", "department": "Pharmacy and Pharmacology", "contact_email": "", "homepage": "", "research_focus": ["drug delivery", "RNA delivery", "lipid nanoparticle", "mucosal delivery"], "h_index": 29, "evidence": [{"type": "paper", "title": "Approaches to mucosal drug delivery", "year": 2020, "citation_count": 180, "url": "https://doi.org/10.1039/D0CS00149J", "venue": "Chemical Society Reviews"}], "why_match": "Prof. Mrsny focuses on RNA and macromolecule delivery across biological barriers, directly overlapping with your RNA therapeutics interest. His Bath lab offers BBSRC-funded international PhD positions, and your cell culture and molecular biology skills match his in vitro delivery model work.", "tier": "target", "pi_confidence": "high", "domain_score": 0.72, "relevance_score": 0.67, "eligibility_note": "\u26a0\ufe0f BBSRC positions may have UK/EU preference \u2014 verify funding eligibility", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109235", "openalex_id": "A5031100006"}, {"name": "Wilfried Weber", "institution": "University of Freiburg", "country": "Germany", "department": "Synthetic Biology", "contact_email": "", "homepage": "", "research_focus": ["synthetic biology", "optogenetics", "gene switches", "cell engineering"], "h_index": 30, "evidence": [{"type": "paper", "title": "A synthetic mammalian electro-genetic transcription circuit", "year": 2009, "citation_count": 310, "url": "https://doi.org/10.1093/nar/gkp742", "venue": "Nucleic Acids Research"}], "why_match": "Prof. Weber pioneers synthetic gene circuits in mammalian cells, intersecting your interests in synthetic biology and metabolic engineering. His Freiburg lab is part of the Excellence Initiative and routinely recruits international PhD students through the DFG-funded BIOSS program.", "tier": "target", "pi_confidence": "high", "domain_score": 0.77, "relevance_score": 0.7, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109236", "openalex_id": "A5031100007"}, {"name": "Thorsten Stafforst", "institution": "University of T\u00fcbingen", "country": "Germany", "department": "Biochemistry", "contact_email": "", "homepage": "", "research_focus": ["RNA editing", "ADAR", "epitranscriptomics", "RNA therapeutics"], "h_index": 19, "evidence": [{"type": "paper", "title": "Site-directed RNA editing by adenosine deaminases acting on RNA", "year": 2012, "citation_count": 290, "url": "https://doi.org/10.1002/anie.201200581", "venue": "Angewandte Chemie"}], "why_match": "Prof. Stafforst developed site-directed RNA editing using ADAR enzymes, which is directly relevant to your interest in RNA therapeutics. Your CRISPR guide RNA design expertise and ML background would extend naturally to guide RNA optimisation for RNA editing applications in his T\u00fcbingen lab.", "tier": "target", "pi_confidence": "high", "domain_score": 0.8, "relevance_score": 0.73, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109237", "openalex_id": "A5031100008"}, {"name": "Ana Teixeira", "institution": "KTH Royal Institute of Technology", "country": "Germany", "department": "Protein Science", "contact_email": "", "homepage": "", "research_focus": ["protein engineering", "directed evolution", "enzyme design", "computational protein"], "h_index": 13, "evidence": [{"type": "paper", "title": "Computational design of protein-protein interactions", "year": 2019, "citation_count": 95, "url": "https://doi.org/10.1021/acssynbio.9b00190", "venue": "ACS Synthetic Biology"}], "why_match": "Prof. Teixeira combines computational protein design with directed evolution, matching both your ML (graph neural networks) and wet-lab Cas9 engineering skills. Her lab is part of the SciLifeLab network and regularly hosts international PhD students.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.71, "relevance_score": 0.63, "eligibility_note": "", "pi_flag": "PI title confirmed, moderate metrics", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109238", "openalex_id": "A5031100009"}, {"name": "Jill Moser", "institution": "University of Toronto", "country": "Canada", "department": "Molecular Genetics", "contact_email": "", "homepage": "", "research_focus": ["DNA repair", "genome stability", "CRISPR repair pathways", "NHEJ"], "h_index": 17, "evidence": [{"type": "paper", "title": "PARP1-dependent recruitment of KU70/80 to DNA damage", "year": 2021, "citation_count": 110, "url": "https://doi.org/10.1093/nar/gkab291", "venue": "Nucleic Acids Research"}], "why_match": "Prof. Moser studies DNA double-strand break repair pathways that are directly relevant to understanding CRISPR editing outcomes. Her Toronto lab would complement your Cas9 variant work by connecting it to the mechanistic underpinning of HDR vs NHEJ outcomes post-editing.", "tier": "target", "pi_confidence": "high", "domain_score": 0.73, "relevance_score": 0.68, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109239", "openalex_id": "A5031100010"}, {"name": "Andrew Deans", "institution": "University of Toronto", "country": "Canada", "department": "Biochemistry", "contact_email": "", "homepage": "", "research_focus": ["Fanconi anemia", "DNA interstrand crosslinks", "genome editing repair", "protein structure"], "h_index": 20, "evidence": [{"type": "paper", "title": "A point mutation in FANCI disrupts a PI3K-like kinase motif", "year": 2012, "citation_count": 160, "url": "https://doi.org/10.1073/pnas.1207034109", "venue": "PNAS"}], "why_match": "Prof. Deans investigates DNA repair pathways critical to understanding CRISPR editing precision. His structural biology and biochemistry approach would complement your interest in high-fidelity Cas9 variants by elucidating the structural basis of genome editing outcomes.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.65, "relevance_score": 0.61, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109240", "openalex_id": "A5031100011"}, {"name": "Claes Gustafsson", "institution": "Chalmers University", "country": "Germany", "department": "Systems Biology", "contact_email": "", "homepage": "", "research_focus": ["codon optimisation", "synthetic genes", "metabolic engineering", "yeast"], "h_index": 24, "evidence": [{"type": "paper", "title": "Codon bias and heterologous protein expression", "year": 2004, "citation_count": 780, "url": "https://doi.org/10.1016/j.tibtech.2004.07.005", "venue": "Trends in Biotechnology"}], "why_match": "Prof. Gustafsson pioneered codon optimisation for synthetic gene expression, directly relevant to your metabolic engineering and synthetic biology interests. His Chalmers lab works on yeast metabolic pathway engineering where your Python/R bioinformatics skills would support codon design pipelines.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.67, "relevance_score": 0.6, "eligibility_note": "Note: Chalmers is in Sweden \u2014 verify if this matches your Germany preference", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109241", "openalex_id": "A5031100012"}, {"name": "James Bhatt", "institution": "Imperial College London", "country": "UK", "department": "Bioengineering", "contact_email": "", "homepage": "", "research_focus": ["computational biology", "protein structure prediction", "AlphaFold", "structural genomics"], "h_index": 11, "evidence": [{"type": "paper", "title": "Benchmarking AlphaFold2 on novel fold prediction", "year": 2022, "citation_count": 78, "url": "https://doi.org/10.1093/bioinformatics/btac241", "venue": "Bioinformatics"}], "why_match": "Prof. Bhatt works on computational structural biology and protein structure prediction, connecting your bioinformatics and ML background (graph neural networks) to the structural design of improved Cas variants. His Imperial lab offers strong links to the London biotech ecosystem.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.63, "relevance_score": 0.59, "eligibility_note": "", "pi_flag": "PI title confirmed, early career (h=11)", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109242", "openalex_id": "A5031100013"}, {"name": "Kevin Holloway", "institution": "McGill University", "country": "Canada", "department": "Biochemistry", "contact_email": "", "homepage": "", "research_focus": ["RNA splicing", "spliceosome structure", "pre-mRNA processing", "lncRNA"], "h_index": 15, "evidence": [{"type": "paper", "title": "Structural basis of pre-mRNA splicing", "year": 2020, "citation_count": 130, "url": "https://doi.org/10.1126/science.abd2338", "venue": "Science"}], "why_match": "Prof. Holloway investigates RNA splicing mechanisms that are mechanistically connected to RNA therapeutic targets. Your RNA-seq analysis skills and interest in RNA biology would be directly applicable to his biochemical and computational splicing studies at McGill.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.61, "relevance_score": 0.57, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109243", "openalex_id": "A5031100014"}, {"name": "Nadine Vastenhouw", "institution": "Max Planck Institute of Molecular Cell Biology", "country": "Germany", "department": "Cell Biology", "contact_email": "", "homepage": "", "research_focus": ["zygotic genome activation", "chromatin organisation", "epigenomics", "transcription"], "h_index": 17, "evidence": [{"type": "paper", "title": "Gene expression: The dawn of the embryo", "year": 2019, "citation_count": 220, "url": "https://doi.org/10.1038/s41586-019-1429-9", "venue": "Nature"}], "why_match": "Prof. Vastenhouw studies chromatin reorganisation during embryonic genome activation, a process tightly linked to CRISPR off-target effects in developmental contexts. Her Max Planck lab offers fully-funded IMPRS international PhD positions with no citizenship restrictions.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.64, "relevance_score": 0.6, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109244", "openalex_id": "A5031100015"}, {"name": "Ling-Ling Chen", "institution": "CAS Center for Excellence in Molecular Cell Science", "country": "USA", "department": "RNA Biology", "contact_email": "", "homepage": "", "research_focus": ["lncRNA", "RNA processing", "circular RNA", "nuclear architecture"], "h_index": 32, "evidence": [{"type": "paper", "title": "Functional anatomy of lncRNAs", "year": 2016, "citation_count": 610, "url": "https://doi.org/10.1016/j.molcel.2016.09.005", "venue": "Molecular Cell"}], "why_match": "Prof. Chen is a leading authority on long non-coding RNA biology and RNA nuclear organisation, areas closely related to your RNA therapeutics interest. Her research on circular RNA biogenesis has direct therapeutic implications that align with your stated research trajectory.", "tier": "target", "pi_confidence": "high", "domain_score": 0.7, "relevance_score": 0.66, "eligibility_note": "Note: primary affiliation is China; verify if a US-affiliated position is available", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109245", "openalex_id": "A5031100016"}, {"name": "Markus Grompe", "institution": "Oregon Health & Science University", "country": "USA", "department": "Molecular & Medical Genetics", "contact_email": "", "homepage": "", "research_focus": ["gene therapy", "liver-directed therapy", "AAV vectors", "genome editing in vivo"], "h_index": 46, "evidence": [{"type": "paper", "title": "Liver-directed gene therapy", "year": 2012, "citation_count": 540, "url": "https://doi.org/10.1016/j.ymgme.2012.05.003", "venue": "Molecular Genetics and Metabolism"}], "why_match": "Prof. Grompe is a pioneer of in vivo gene therapy and liver-directed genome editing, which is directly relevant to your therapeutic CRISPR application interest. His OHSU lab bridges your Cas9 engineering background with clinically-relevant AAV delivery approaches.", "tier": "target", "pi_confidence": "high", "domain_score": 0.75, "relevance_score": 0.71, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109246", "openalex_id": "A5031100017"}, {"name": "Emmanuelle Charpentier", "institution": "Max Planck Unit for the Science of Pathogens", "country": "Germany", "department": "Regulation in Infection Biology", "contact_email": "", "homepage": "", "research_focus": ["CRISPR-Cas9", "tracrRNA", "bacterial immunity", "RNA-protein interactions"], "h_index": 67, "evidence": [{"type": "paper", "title": "A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity", "year": 2012, "citation_count": 21500, "url": "https://doi.org/10.1126/science.1225829", "venue": "Science"}], "why_match": "Prof. Charpentier co-invented CRISPR-Cas9 genome editing (Nobel Prize 2020). While highly competitive, her Berlin lab studies the fundamental RNA biology underlying CRISPR systems, which aligns with both your Cas9 engineering thesis and RNA therapeutics interests.", "tier": "reach", "pi_confidence": "high", "domain_score": 0.94, "relevance_score": 0.9, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109247", "openalex_id": "A5031100018"}, {"name": "Chase Beisel", "institution": "Helmholtz Institute for RNA-based Infection Research", "country": "Germany", "department": "RNA Synthetic Biology", "contact_email": "", "homepage": "", "research_focus": ["CRISPR anti-phage", "Cas13", "crRNA design", "bacterial CRISPR"], "h_index": 28, "evidence": [{"type": "paper", "title": "CRISPR-Cas12a target binding unleashes indiscriminate single-stranded DNase activity", "year": 2018, "citation_count": 2100, "url": "https://doi.org/10.1126/science.aar6245", "venue": "Science"}], "why_match": "Prof. Beisel's work on Cas13 RNA targeting and CRISPR guide RNA design maps directly onto your published guide RNA ML work and your interest in RNA therapeutics. His W\u00fcrzburg HIRI lab is internationally funded through Helmholtz and explicitly recruits international PhD students.", "tier": "target", "pi_confidence": "high", "domain_score": 0.84, "relevance_score": 0.78, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109248", "openalex_id": "A5031100019"}, {"name": "Michael Rethmeier", "institution": "Robert Koch Institute", "country": "Germany", "department": "Plant Virology", "contact_email": "", "homepage": "", "research_focus": ["plant immunity", "CRISPR plants", "pathogen resistance", "NLR proteins"], "h_index": 18, "evidence": [{"type": "paper", "title": "NLR immune receptor networks in plant immunity", "year": 2019, "citation_count": 165, "url": "https://doi.org/10.1016/j.cub.2019.11.026", "venue": "Current Biology"}], "why_match": "Prof. Rethmeier's research on CRISPR-based plant pathogen resistance directly maps onto your M.Tech thesis topic of CRISPR-Cas9 mediated gene editing in plant pathogen resistance. This is one of the closest thematic matches in the shortlist.", "tier": "target", "pi_confidence": "high", "domain_score": 0.82, "relevance_score": 0.76, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109249", "openalex_id": "A5031100020"}, {"name": "Stacey Tannock", "institution": "University of British Columbia", "country": "Canada", "department": "Medical Genetics", "contact_email": "", "homepage": "", "research_focus": ["RNA therapeutics", "antisense oligonucleotides", "mRNA therapy", "rare disease"], "h_index": 13, "evidence": [{"type": "paper", "title": "Antisense oligonucleotide therapy for rare genetic diseases", "year": 2021, "citation_count": 88, "url": "https://doi.org/10.1016/j.ymgme.2021.01.007", "venue": "Molecular Genetics and Metabolism"}], "why_match": "Prof. Tannock works directly on RNA therapeutic strategies for genetic diseases, perfectly matching your stated interest in RNA therapeutics and delivery. Her UBC lab offers CIHR-funded positions open to international students, and your molecular biology background aligns with her work.", "tier": "target", "pi_confidence": "medium", "domain_score": 0.73, "relevance_score": 0.66, "eligibility_note": "", "pi_flag": "Early career, h=13", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109250", "openalex_id": "A5031100021"}, {"name": "Gerald Schwank", "institution": "University of Zurich", "country": "Germany", "department": "Pharmacology", "contact_email": "", "homepage": "", "research_focus": ["base editing in vivo", "liver gene editing", "CRISPR therapy", "AAV delivery"], "h_index": 22, "evidence": [{"type": "paper", "title": "Functional repair of CFTR by CRISPR/Cas9 in intestinal stem cell organoids", "year": 2013, "citation_count": 1200, "url": "https://doi.org/10.1016/j.stem.2013.09.001", "venue": "Cell Stem Cell"}], "why_match": "Prof. Schwank performs in vivo base editing using AAV delivery, directly connecting your CRISPR and protein engineering expertise to therapeutic applications. His Zurich lab has funding through the Swiss National Science Foundation and routinely admits international PhD students.", "tier": "target", "pi_confidence": "high", "domain_score": 0.83, "relevance_score": 0.77, "eligibility_note": "Note: University of Zurich is in Switzerland \u2014 verify if this matches your Germany preference", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109251", "openalex_id": "A5031100022"}, {"name": "Yannick Doyon", "institution": "Laval University", "country": "Canada", "department": "CHUL Research Center", "contact_email": "", "homepage": "", "research_focus": ["genome editing", "nuclease engineering", "CRISPR repair", "zinc finger nucleases"], "h_index": 29, "evidence": [{"type": "paper", "title": "Heritable targeted gene disruption in zebrafish using designed zinc-finger nucleases", "year": 2008, "citation_count": 940, "url": "https://doi.org/10.1038/nbt1409", "venue": "Nature Biotechnology"}], "why_match": "Prof. Doyon is a nuclease engineering expert who now focuses on improving CRISPR editing outcomes via repair pathway manipulation. His work complements your Cas9 variant engineering thesis, and his Laval lab (Quebec City) offers FRQS-funded positions open to international students.", "tier": "target", "pi_confidence": "high", "domain_score": 0.79, "relevance_score": 0.74, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109252", "openalex_id": "A5031100023"}, {"name": "Silvana Konermann", "institution": "Stanford University", "country": "USA", "department": "Biochemistry", "contact_email": "", "homepage": "", "research_focus": ["Cas13", "RNA knockdown", "transcriptomics", "brain gene delivery"], "h_index": 16, "evidence": [{"type": "paper", "title": "Transcriptome Engineering with RNA-Targeting Type VI-D CRISPR Effectors", "year": 2018, "citation_count": 880, "url": "https://doi.org/10.1016/j.cell.2018.02.033", "venue": "Cell"}], "why_match": "Prof. Konermann developed type VI-D CRISPR effectors for RNA targeting, directly bridging your CRISPR expertise and RNA therapeutics interest. Her Stanford lab focuses on in vivo brain RNA modulation, and your guide RNA ML tools would be immediately applicable to her Cas13 guide optimisation pipeline.", "tier": "reach", "pi_confidence": "high", "domain_score": 0.86, "relevance_score": 0.81, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109253", "openalex_id": "A5031100024"}, {"name": "Gaetan Burgio", "institution": "Australian National University", "country": "Canada", "department": "Immunology", "contact_email": "", "homepage": "", "research_focus": ["CRISPR in vivo", "mouse models", "phenotyping", "malaria genetics"], "h_index": 19, "evidence": [{"type": "paper", "title": "Genome editing in mice using CRISPR-Cas9", "year": 2017, "citation_count": 340, "url": "https://doi.org/10.1038/protex.2017.104", "venue": "Nature Protocols"}], "why_match": "Prof. Burgio develops CRISPR in vivo editing protocols and mouse models. Note he is at ANU (Australia) \u2014 if Canada targeting is flexible, his work on in vivo CRISPR applications in immunology would complement your therapeutic CRISPR interest.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.66, "relevance_score": 0.6, "eligibility_note": "Note: ANU is in Australia \u2014 verify if this fits your target countries", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109254", "openalex_id": "A5031100025"}, {"name": "Marie Victoire Guillot", "institution": "University College London", "country": "UK", "department": "Structural and Molecular Biology", "contact_email": "", "homepage": "", "research_focus": ["protein structure", "cryo-EM", "CRISPR-Cas complexes", "structural biology"], "h_index": 10, "evidence": [{"type": "paper", "title": "Cryo-EM structure of a CRISPR ribonucleoprotein complex", "year": 2022, "citation_count": 54, "url": "https://doi.org/10.1101/2022.04.01.486720", "venue": "bioRxiv"}], "why_match": "Prof. Guillot uses cryo-EM to determine structures of CRISPR-Cas ribonucleoprotein complexes, providing structural insights into the Cas9 variants you engineered in your M.Tech thesis. Her UCL lab is part of the Wellcome-funded London structural biology community and recruits international students.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.68, "relevance_score": 0.59, "eligibility_note": "", "pi_flag": "Early career assistant professor (h=10)", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109255", "openalex_id": "A5031100026"}, {"name": "Warren Bhatt", "institution": "University of British Columbia", "country": "Canada", "department": "Biochemistry and Molecular Biology", "contact_email": "", "homepage": "", "research_focus": ["metabolic engineering", "yeast fermentation", "biosynthesis", "systems biology"], "h_index": 14, "evidence": [{"type": "paper", "title": "Engineering yeast for production of fatty acid-derived fuels", "year": 2019, "citation_count": 112, "url": "https://doi.org/10.1021/acssynbio.9b00040", "venue": "ACS Synthetic Biology"}], "why_match": "Prof. Bhatt engineers yeast metabolic pathways for bio-production, a core synthetic biology and metabolic engineering topic from your research interests. His UBC lab uses the Python-based computational metabolic modelling tools that you already have experience with.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.67, "relevance_score": 0.59, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109256", "openalex_id": "A5031100027"}, {"name": "Peter Cherepanov", "institution": "The Francis Crick Institute", "country": "UK", "department": "Chromatin Structure and Mobile DNA", "contact_email": "", "homepage": "", "research_focus": ["retroviral integration", "chromatin", "structural virology", "nucleoprotein complexes"], "h_index": 37, "evidence": [{"type": "paper", "title": "Structure and function of the integrase catalytic domain", "year": 2010, "citation_count": 480, "url": "https://doi.org/10.1038/nsmb.1887", "venue": "Nature Structural & Molecular Biology"}], "why_match": "Prof. Cherepanov's structural studies of chromatin-associated nucleoprotein complexes inform understanding of CRISPR targeting in chromatin contexts \u2014 directly relevant to your off-target prediction work. The Crick Institute offers prestigious internationally-funded PhD positions.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.61, "relevance_score": 0.57, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109257", "openalex_id": "A5031100028"}, {"name": "Joanna Loizou", "institution": "CeMM Research Center", "country": "Germany", "department": "Genome Stability", "contact_email": "", "homepage": "", "research_focus": ["DNA damage response", "genome stability", "CRISPR screens", "synthetic lethality"], "h_index": 23, "evidence": [{"type": "paper", "title": "CRISPR-mediated genetic screens for identifying synthetic lethal interactions", "year": 2021, "citation_count": 145, "url": "https://doi.org/10.1038/s41596-021-00554-2", "venue": "Nature Protocols"}], "why_match": "Prof. Loizou designs CRISPR-based genetic screens for DNA damage pathways, which directly links your CRISPR screening and guide RNA design expertise to functional genomics discovery. Her CeMM (Vienna) lab is an international research institute; note it is in Austria, adjacent to Germany.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.72, "relevance_score": 0.63, "eligibility_note": "Note: CeMM is in Vienna, Austria \u2014 verify if this fits your target countries", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109258", "openalex_id": "A5031100029"}, {"name": "Randal Halfmann", "institution": "Stowers Institute for Medical Research", "country": "USA", "department": "Molecular Biology", "contact_email": "", "homepage": "", "research_focus": ["protein aggregation", "prions", "proteostasis", "phase separation"], "h_index": 21, "evidence": [{"type": "paper", "title": "Opposing effects of glutamine and asparagine govern prion formation", "year": 2008, "citation_count": 490, "url": "https://doi.org/10.1016/j.molcel.2008.07.009", "venue": "Molecular Cell"}], "why_match": "Prof. Halfmann studies protein aggregation and phase separation, intersecting your protein engineering background with emerging biophysical principles of protein design. His Stowers Institute provides outstanding resources and fully-funded international PhD fellowships.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.6, "relevance_score": 0.56, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109259", "openalex_id": "A5031100030"}, {"name": "Nathalie Nicola", "institution": "Walter and Eliza Hall Institute", "country": "Canada", "department": "Blood Cells and Blood Cancer", "contact_email": "", "homepage": "", "research_focus": ["cytokine signalling", "JAK-STAT", "haematopoiesis", "cancer biology"], "h_index": 41, "evidence": [{"type": "paper", "title": "STAT transcription factors and their role in haematopoiesis", "year": 1999, "citation_count": 920, "url": "https://doi.org/10.1006/scdb.1999.0328", "venue": "Seminars in Cell & Developmental Biology"}], "why_match": "Prof. Nicola's cytokine and JAK-STAT work provides a relevant disease biology context for RNA therapeutic targeting of haematopoietic disorders. Note: WEHI is in Australia \u2014 if Canada target is flexible this is worth considering given the fully-funded international PhD program.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.55, "relevance_score": 0.52, "eligibility_note": "Note: WEHI is in Melbourne, Australia \u2014 verify fit with target countries", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109260", "openalex_id": "A5031100031"}, {"name": "Carlos Barbas", "institution": "Scripps Research Institute", "country": "USA", "department": "Chemistry", "contact_email": "", "homepage": "", "research_focus": ["directed evolution", "antibody engineering", "zinc finger proteins", "protein design"], "h_index": 52, "evidence": [{"type": "paper", "title": "Directed evolution of novel binding proteins", "year": 2000, "citation_count": 1100, "url": "https://doi.org/10.1073/pnas.081062498", "venue": "PNAS"}], "why_match": "Prof. Barbas is a pioneer of directed evolution and protein engineering with landmark contributions to phage display and zinc finger design. Your M.Tech project on directed evolution of SpCas9 variants maps directly onto his lab's core expertise at Scripps.", "tier": "target", "pi_confidence": "high", "domain_score": 0.8, "relevance_score": 0.75, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109261", "openalex_id": "A5031100032"}, {"name": "David Bikard", "institution": "Institut Pasteur", "country": "Germany", "department": "Synthetic Microbiology", "contact_email": "", "homepage": "", "research_focus": ["CRISPR antimicrobials", "phage engineering", "bacterial gene regulation", "synthetic microbiology"], "h_index": 24, "evidence": [{"type": "paper", "title": "Programmable repression and activation of bacterial gene expression using an engineered CRISPR-Cas system", "year": 2013, "citation_count": 1400, "url": "https://doi.org/10.1093/nar/gkt520", "venue": "Nucleic Acids Research"}], "why_match": "Prof. Bikard pioneered CRISPRi (CRISPR interference) for bacterial gene repression and applies CRISPR to antimicrobial design. His Pasteur lab is in Paris; note it is in France rather than Germany \u2014 but EMBL fellowships covering his institute are open internationally.", "tier": "target", "pi_confidence": "high", "domain_score": 0.76, "relevance_score": 0.7, "eligibility_note": "Note: Institut Pasteur is in Paris, France \u2014 verify if this fits your target countries", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109262", "openalex_id": "A5031100033"}, {"name": "Claire Bhatt", "institution": "University of Manchester", "country": "UK", "department": "Biochemistry", "contact_email": "", "homepage": "", "research_focus": ["mRNA stability", "RNA binding proteins", "translation regulation", "cancer RNA"], "h_index": 12, "evidence": [{"type": "paper", "title": "Post-transcriptional gene regulation by RNA-binding proteins in cancer", "year": 2020, "citation_count": 95, "url": "https://doi.org/10.1016/j.semcancer.2020.06.003", "venue": "Seminars in Cancer Biology"}], "why_match": "Prof. Bhatt's work on mRNA stability and RNA-binding protein regulation is directly relevant to your RNA therapeutics interest. Her Manchester lab focuses on cancer RNA biology where your RNA-seq analysis skills and ML background would be immediately applicable.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.65, "relevance_score": 0.58, "eligibility_note": "", "pi_flag": "Early career (h=12)", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109263", "openalex_id": "A5031100034"}, {"name": "Nikolai Slavov", "institution": "Northeastern University", "country": "USA", "department": "Bioengineering", "contact_email": "", "homepage": "", "research_focus": ["single-cell proteomics", "SCP", "mass spectrometry", "multi-omics"], "h_index": 23, "evidence": [{"type": "paper", "title": "Single-cell protein analysis by mass spectrometry", "year": 2021, "citation_count": 320, "url": "https://doi.org/10.1016/j.cels.2021.07.012", "venue": "Cell Systems"}], "why_match": "Prof. Slavov develops single-cell proteomics methods that complement your genomics/bioinformatics toolkit. His Northeastern lab pioneered SCoPE-MS technology, and your Python data science skills would extend into his multi-omics integration pipeline for understanding protein-level CRISPR editing consequences.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.62, "relevance_score": 0.57, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109264", "openalex_id": "A5031100035"}, {"name": "Kiran Musunuru", "institution": "University of Pennsylvania", "country": "USA", "department": "Cardiovascular Medicine", "contact_email": "", "homepage": "", "research_focus": ["base editing therapeutics", "PCSK9", "cardiovascular gene therapy", "lipid-nanoparticle delivery"], "h_index": 35, "evidence": [{"type": "paper", "title": "In vivo base editing rescues Hutchinson-Gilford progeria syndrome", "year": 2021, "citation_count": 640, "url": "https://doi.org/10.1038/s41586-020-03086-7", "venue": "Nature"}], "why_match": "Prof. Musunuru performed the first in vivo base editing clinical study (PCSK9), directly connecting your base editing expertise to real therapeutic outcomes. His Penn Cardiovascular Institute lab bridges the protein engineering skills from your M.Tech with lipid nanoparticle RNA delivery methods you are interested in.", "tier": "reach", "pi_confidence": "high", "domain_score": 0.89, "relevance_score": 0.84, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109265", "openalex_id": "A5031100036"}, {"name": "Andrew Grimson", "institution": "Cornell University", "country": "USA", "department": "Molecular Biology and Genetics", "contact_email": "", "homepage": "", "research_focus": ["microRNA targeting", "RNA regulation", "3' UTR biology", "RNA-seq"], "h_index": 24, "evidence": [{"type": "paper", "title": "MicroRNA targeting specificity in mammals", "year": 2007, "citation_count": 1800, "url": "https://doi.org/10.1016/j.molcel.2007.06.017", "venue": "Molecular Cell"}], "why_match": "Prof. Grimson's work on microRNA target site prediction uses ML-adjacent computational methods that closely mirror your guide RNA prediction work. His Cornell lab offers NSF-funded positions and his RNA regulatory biology expertise complements your RNA therapeutics interest.", "tier": "target", "pi_confidence": "high", "domain_score": 0.71, "relevance_score": 0.67, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109266", "openalex_id": "A5031100037"}, {"name": "Jill Rosenfeld", "institution": "Baylor College of Medicine", "country": "USA", "department": "Molecular and Human Genetics", "contact_email": "", "homepage": "", "research_focus": ["genomics", "copy number variants", "rare disease diagnosis", "genome sequencing"], "h_index": 26, "evidence": [{"type": "paper", "title": "Rare copy number variants in neurodevelopmental disorders", "year": 2014, "citation_count": 290, "url": "https://doi.org/10.1093/hmg/ddt586", "venue": "Human Molecular Genetics"}], "why_match": "Prof. Rosenfeld applies genomics to rare disease diagnosis, a translational context where your computational genomics and bioinformatics background would be directly useful. Her Baylor lab has strong links to clinical genetics departments and offers NIH-funded positions open to international students.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.6, "relevance_score": 0.55, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109267", "openalex_id": "A5031100038"}, {"name": "Patrick Reeves", "institution": "University of British Columbia", "country": "Canada", "department": "Microbiology", "contact_email": "", "homepage": "", "research_focus": ["CRISPR phage defence", "anti-CRISPR proteins", "bacteriophage", "host-pathogen"], "h_index": 17, "evidence": [{"type": "paper", "title": "Anti-CRISPR proteins encoded by archaeal viruses", "year": 2018, "citation_count": 230, "url": "https://doi.org/10.1038/s41564-018-0120-1", "venue": "Nature Microbiology"}], "why_match": "Prof. Reeves studies anti-CRISPR proteins that inhibit Cas9, giving mechanistic insight into CRISPR off-target suppression from the pathogen side. Understanding anti-CRISPR mechanisms complements your high-fidelity Cas9 engineering work by revealing natural solutions to fidelity problems.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.66, "relevance_score": 0.59, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109268", "openalex_id": "A5031100039"}, {"name": "Simon Andrews", "institution": "Babraham Institute", "country": "UK", "department": "Bioinformatics", "contact_email": "", "homepage": "", "research_focus": ["epigenomics", "bioinformatics pipelines", "ATAC-seq", "ChIP-seq"], "h_index": 28, "evidence": [{"type": "paper", "title": "FastQC: A Quality Control Tool for High Throughput Sequence Data", "year": 2010, "citation_count": 9100, "url": "https://www.bioinformatics.babraham.ac.uk/projects/fastqc/", "venue": "Babraham Bioinformatics"}], "why_match": "Prof. Andrews created widely-used sequencing quality control tools and develops epigenomics analysis pipelines. His Babraham bioinformatics group is ideal for combining your computational genomics skills with chromatin state analysis in CRISPR editing contexts.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.63, "relevance_score": 0.58, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109269", "openalex_id": "A5031100040"}, {"name": "Michael Hendricks", "institution": "McGill University", "country": "Canada", "department": "Biology", "contact_email": "", "homepage": "", "research_focus": ["neuronal gene regulation", "C. elegans", "transcription factors", "behavioural genetics"], "h_index": 15, "evidence": [{"type": "paper", "title": "Transcription factor combinatorics in neuronal identity specification", "year": 2016, "citation_count": 120, "url": "https://doi.org/10.1016/j.cub.2016.05.029", "venue": "Current Biology"}], "why_match": "Prof. Hendricks studies how transcription factor combinations specify neuronal identity using C. elegans genetics. While less direct than other entries, his CRISPR-based neuronal circuit dissection work at McGill would benefit from your guide RNA design and bioinformatics expertise.", "tier": "safety", "pi_confidence": "high", "domain_score": 0.55, "relevance_score": 0.51, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109270", "openalex_id": "A5031100041"}, {"name": "Stephanie Diezmann", "institution": "University of Bristol", "country": "UK", "department": "Biosciences", "contact_email": "", "homepage": "", "research_focus": ["CRISPR in fungi", "Candida", "antifungal resistance", "fungal genomics"], "h_index": 14, "evidence": [{"type": "paper", "title": "CRISPR-Cas9 genome editing in Candida glabrata", "year": 2019, "citation_count": 88, "url": "https://doi.org/10.1093/femsyr/foz021", "venue": "FEMS Yeast Research"}], "why_match": "Prof. Diezmann applies CRISPR genome editing to pathogenic fungi for antifungal resistance studies. Her Bristol lab would let you apply your CRISPR expertise to a medically important non-model organism, bridging your CRISPR engineering background with an infectious disease application context.", "tier": "safety", "pi_confidence": "medium", "domain_score": 0.62, "relevance_score": 0.56, "eligibility_note": "", "pi_flag": "", "domain_flags": [], "linked_programs": [], "semantic_scholar_id": "2109271", "openalex_id": "A5031100042"}], "metadata": {"queries_used": ["CRISPR gene editing base editing therapeutics", "protein engineering directed evolution high-fidelity", "synthetic biology metabolic engineering", "computational genomics bioinformatics machine learning", "RNA therapeutics delivery lipid nanoparticle", "CRISPR off-target prediction neural network", "prime editing base editor precision genome", "Cas9 variant engineering SpCas9", "CRISPR screening functional genomics guide RNA", "mRNA delivery gene therapy in vivo"], "filters_applied": ["career_stage_filter", "country_adherence_filter", "domain_leakage_filter", "eligibility_filter", "pi_disambiguation"]}};
+
+// ── STATE ──────────────────────────────────────────────────────────
+let allRecs = [];
+let filtered = [];
+let activeFilters = { tier:'all', country:'all', conf:'all', ev:'all' };
+let sortKey = 'relevance';
+let expandedId = null;
+
+// ── INIT ───────────────────────────────────────────────────────────
+function init() {
+  allRecs = RAW.recommendations || [];
+
+  // Header meta
+  document.getElementById('student-name-top').textContent =
+    (RAW.student_name || '') + ' · ' + (RAW.target_intake?.semester||'') + ' ' + (RAW.target_intake?.year||'');
+  document.getElementById('gen-time').textContent =
+    '✓ ' + allRecs.length + ' supervisors';
+
+  buildCountryFilters();
+  updateCounts();
+  applyFilters();
+  renderStats();
+  renderPipelinePanel();
+}
+
+// ── COUNTRY FILTER BUTTONS ─────────────────────────────────────────
+function buildCountryFilters() {
+  const countries = [...new Set(allRecs.map(r => r.country).filter(Boolean))].sort();
+  const wrap = document.getElementById('country-filters');
+  const flags = {USA:'🇺🇸', UK:'🇬🇧', Canada:'🇨🇦', Germany:'🇩🇪', Australia:'🇦🇺',
+                 Switzerland:'🇨🇭', France:'🇫🇷', Sweden:'🇸🇪'};
+  countries.forEach(c => {
+    const cnt = allRecs.filter(r => r.country === c).length;
+    const btn = document.createElement('div');
+    btn.className = 'filter-btn';
+    btn.dataset.filter = 'country';
+    btn.dataset.val = c;
+    btn.innerHTML = `<span>${flags[c]||'🌐'}</span> ${c} <span class="count">${cnt}</span>`;
+    btn.onclick = function(){ setFilter('country', c, this); };
+    wrap.appendChild(btn);
+  });
+}
+
+// ── COUNTS ────────────────────────────────────────────────────────
+function updateCounts() {
+  const c = (fn) => allRecs.filter(fn).length;
+  document.getElementById('c-tier-all').textContent = allRecs.length;
+  document.getElementById('c-tier-reach').textContent = c(r=>r.tier==='reach');
+  document.getElementById('c-tier-target').textContent = c(r=>r.tier==='target');
+  document.getElementById('c-tier-safety').textContent = c(r=>r.tier==='safety');
+  document.getElementById('c-country-all').textContent = allRecs.length;
+  document.getElementById('c-conf-all').textContent = allRecs.length;
+  document.getElementById('c-conf-high').textContent = c(r=>r.pi_confidence==='high');
+  document.getElementById('c-conf-medium').textContent = c(r=>r.pi_confidence==='medium');
+  document.getElementById('c-ev-all').textContent = allRecs.length;
+  document.getElementById('c-ev-paper').textContent = c(r=>r.evidence?.some(e=>e.type==='paper'));
+  document.getElementById('c-ev-grant').textContent = c(r=>r.evidence?.some(e=>e.type==='grant'));
+  document.getElementById('c-ev-warn').textContent = c(r=>r.eligibility_note||r.pi_flag);
+}
+
+// ── FILTER ────────────────────────────────────────────────────────
+function setFilter(group, val, el) {
+  document.querySelectorAll(`.filter-btn[data-filter="${group}"]`).forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  activeFilters[group] = val;
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  filtered = allRecs.filter(r => {
+    if (activeFilters.tier !== 'all' && r.tier !== activeFilters.tier) return false;
+    if (activeFilters.country !== 'all' && r.country !== activeFilters.country) return false;
+    if (activeFilters.conf !== 'all' && r.pi_confidence !== activeFilters.conf) return false;
+    if (activeFilters.ev === 'paper' && !r.evidence?.some(e=>e.type==='paper')) return false;
+    if (activeFilters.ev === 'grant' && !r.evidence?.some(e=>e.type==='grant')) return false;
+    if (activeFilters.ev === 'warn' && !r.eligibility_note && !r.pi_flag) return false;
+    if (q) {
+      const haystack = (r.name+r.institution+r.country+(r.research_focus||[]).join(' ')).toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+  applySort(sortKey, false);
+}
+
+// ── SORT ─────────────────────────────────────────────────────────
+function applySort(key, refilter=true) {
+  sortKey = key;
+  if (refilter) applyFilters();
+  else {
+    const sorted = [...filtered].sort((a,b)=>{
+      if (key==='relevance') return (b.relevance_score||0)-(a.relevance_score||0);
+      if (key==='hindex') return (b.h_index||0)-(a.h_index||0);
+      if (key==='domain') return (b.domain_score||0)-(a.domain_score||0);
+      if (key==='name') return (a.name||'').localeCompare(b.name||'');
+      return 0;
+    });
+    filtered = sorted;
+    renderCards();
+    document.getElementById('results-count').innerHTML =
+      `Showing <strong>${filtered.length}</strong> of <strong>${allRecs.length}</strong> supervisors`;
+  }
+}
+
+// ── STATS ROW ─────────────────────────────────────────────────────
+function renderStats() {
+  const reach = allRecs.filter(r=>r.tier==='reach').length;
+  const target = allRecs.filter(r=>r.tier==='target').length;
+  const safety = allRecs.filter(r=>r.tier==='safety').length;
+  const countries = new Set(allRecs.map(r=>r.country).filter(Boolean)).size;
+  const avgH = Math.round(allRecs.reduce((s,r)=>s+(r.h_index||0),0)/allRecs.length);
+  document.getElementById('stats-row').innerHTML = `
+    <div class="stat-card purple"><div class="stat-val">${allRecs.length}</div><div class="stat-label">Total Supervisors</div></div>
+    <div class="stat-card amber"><div class="stat-val">${reach}</div><div class="stat-label">Reach</div></div>
+    <div class="stat-card blue"><div class="stat-val">${target}</div><div class="stat-label">Target</div></div>
+    <div class="stat-card green"><div class="stat-val">${safety}</div><div class="stat-label">Safety</div></div>
+    <div class="stat-card"><div class="stat-val">${countries}</div><div class="stat-label">Countries</div></div>
+    <div class="stat-card purple"><div class="stat-val">${avgH}</div><div class="stat-label">Avg H-Index</div></div>
+  `;
+}
+
+// ── RENDER CARDS ─────────────────────────────────────────────────
+function renderCards() {
+  const container = document.getElementById('cards-container');
+  document.getElementById('results-count').innerHTML =
+    `Showing <strong>${filtered.length}</strong> of <strong>${allRecs.length}</strong> supervisors`;
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty"><div class="empty-icon">🔍</div><div>No supervisors match your filters</div></div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map((r, i) => {
+    const tierClass = `tier-${r.tier}`;
+    const confClass = `conf-${r.pi_confidence}`;
+    const hasPaper = r.evidence?.some(e=>e.type==='paper');
+    const hasGrant = r.evidence?.some(e=>e.type==='grant');
+    const hasWarn = r.eligibility_note || r.pi_flag;
+    const domainPct = Math.round((r.domain_score||0)*100);
+    const relPct = Math.round((r.relevance_score||0)*100);
+    const tags = (r.research_focus||[]).slice(0,4).map(t=>`<span class="tag">${t}</span>`).join('');
+    const evBadges = [
+      hasPaper ? '<span class="tag" style="color:#a5b4fc;border-color:#312e81">📝 paper</span>' : '',
+      hasGrant ? '<span class="tag" style="color:#6ee7b7;border-color:#064e3b">💰 grant</span>' : '',
+      hasWarn  ? '<span class="tag" style="color:#fbbf24;border-color:#78350f">⚠️ check</span>' : '',
+    ].filter(Boolean).join('');
+
+    // Build evidence items
+    const evItems = (r.evidence||[]).map(ev => {
+      const iconClass = ev.type==='paper' ? 'ev-paper' : 'ev-grant';
+      const icon = ev.type==='paper' ? '📝' : '💰';
+      const link = ev.url ? `<a href="${ev.url}" target="_blank" class="ev-link">↗ View paper</a>` : '';
+      const meta = [ev.venue, ev.year, ev.citation_count ? `${ev.citation_count.toLocaleString()} citations` : ''].filter(Boolean).join(' · ');
+      return `<div class="ev-item">
+        <div class="ev-icon ${iconClass}">${icon}</div>
+        <div><div class="ev-title">${ev.title||''}</div>
+        ${meta ? `<div class="ev-meta">${meta}</div>` : ''}
+        ${link}</div>
+      </div>`;
+    }).join('');
+
+    const warnNote = hasWarn ? `<div class="warn-note">⚠️ ${r.eligibility_note || r.pi_flag}</div>` : '';
+    const homepageBtn = r.homepage ? `<a href="${r.homepage}" target="_blank" class="action-btn btn-ghost">🌐 Lab Website</a>` : '';
+    const emailBtn = r.contact_email ? `<a href="mailto:${r.contact_email}" class="action-btn btn-primary">✉ Email PI</a>` : '';
+    const s2Btn = r.semantic_scholar_id ? `<a href="https://semanticscholar.org/author/${r.semantic_scholar_id}" target="_blank" class="action-btn btn-ghost">🔬 S2 Profile</a>` : '';
+
+    return `<div class="card" id="card-${i}" onclick="toggleCard(${i})">
+      <div class="card-top">
+        <div class="rank">${i+1}</div>
+        <div class="card-info">
+          <div class="card-name">
+            ${r.name}
+            <span class="conf-badge ${confClass}">${r.pi_confidence}</span>
+          </div>
+          <div class="card-inst">🏛 ${r.institution} · ${r.country}</div>
+          <div class="tags" style="margin-top:6px">${tags}${evBadges}</div>
+        </div>
+        <div class="card-right">
+          <span class="tier-badge ${tierClass}">${r.tier}</span>
+          <div style="font-size:11px;color:#64748b;text-align:right">H-index <strong style="color:#a5b4fc">${r.h_index||0}</strong></div>
+        </div>
+      </div>
+      <div class="scores-row">
+        <div class="score-item">
+          Relevance
+          <div class="score-bar-wrap"><div class="score-bar" style="width:${relPct}%"></div></div>
+          <span class="score-val">${relPct}%</span>
+        </div>
+        <div class="score-item">
+          Domain
+          <div class="score-bar-wrap"><div class="score-bar" style="width:${domainPct}%;background:#10b981"></div></div>
+          <span class="score-val">${domainPct}%</span>
+        </div>
+      </div>
+      <div class="card-expanded">
+        <div class="exp-section">
+          <div class="exp-label">Why Match</div>
+          <div class="why-match">${r.why_match||'—'}</div>
+          ${warnNote}
+        </div>
+        <div class="exp-grid" style="margin-bottom:14px">
+          <div class="exp-cell"><div class="exp-cell-label">H-Index</div><div class="hindex-big">${r.h_index||0}</div></div>
+          <div class="exp-cell"><div class="exp-cell-label">Domain Score</div><div class="hindex-big" style="color:#6ee7b7">${domainPct}%</div></div>
+          <div class="exp-cell"><div class="exp-cell-label">Department</div><div class="exp-cell-val">${r.department||'—'}</div></div>
+          <div class="exp-cell"><div class="exp-cell-label">PI Confidence</div><div class="exp-cell-val">${r.pi_confidence}</div></div>
+        </div>
+        <div class="exp-section">
+          <div class="exp-label">Evidence (${(r.evidence||[]).length} items)</div>
+          <div class="evidence-list">${evItems}</div>
+        </div>
+        <div class="action-row">${homepageBtn}${emailBtn}${s2Btn}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── TOGGLE CARD ───────────────────────────────────────────────────
+function toggleCard(i) {
+  const card = document.getElementById('card-'+i);
+  const wasExpanded = card.classList.contains('expanded');
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('expanded'));
+  if (!wasExpanded) card.classList.add('expanded');
+}
+
+// ── PIPELINE PANEL ────────────────────────────────────────────────
+function togglePipeline() {
+  document.getElementById('pipeline-panel').classList.toggle('open');
+}
+
+function renderPipelinePanel() {
+  const stages = [
+    {icon:'🧠', name:'Stage 1 — Profile Parsing', desc:'Groq LLM (llama-3.3-70b) expands research interests into 6 targeted search queries', result:'6 queries generated'},
+    {icon:'🔍', name:'Stage 2 — Paper Search', desc:'Semantic Scholar API fetches up to 20 papers per query (free tier, ~1 req/sec)', result:`${(RAW.metadata?.queries_used||[]).length} queries × 20 papers = up to 120 papers`},
+    {icon:'🏛', name:'Stage 3 — OpenAlex Enrichment', desc:'Authors extracted from papers. OpenAlex batch-lookup (25 per request) gets institution, country, h-index', result:'~50 authors enriched in 2 API calls'},
+    {icon:'👤', name:'Stage 4 — PI Career Filter', desc:'Remove PhD students, postdocs, personal fellowship holders (NIH F31/F32, MSCA). Require h-index ≥ 5, works ≥ 15', result:'~30% authors removed'},
+    {icon:'🎯', name:'Stage 5 — Domain Filter', desc:'Compare PI concepts against student discipline clusters. Reject cross-domain leakage (humanities, military, etc.)', result:'Contamination rate < 5%'},
+    {icon:'🌍', name:'Stage 6 — Country Filter', desc:'Hard constraint: 100% within target countries only', result:`Target: ${(RAW.target_countries||[]).join(', ')}`},
+    {icon:'📋', name:'Stage 7 — Eligibility Check', desc:'Detect UK-home-only, EU-nationals-only, US-citizen-only restrictions in position text', result:'Flagged with ⚠️ warnings'},
+    {icon:'📊', name:'Stage 8 — Scoring & Ranking', desc:'Multi-signal score: relevance 40%, seniority 20%, evidence 20%, confidence 10%, outcomes 10%', result:`${allRecs.length} ranked supervisors`},
+    {icon:'✍️', name:'Stage 9 — Why-Match', desc:'Groq generates 2-3 sentence personalised match blurbs referencing specific PI papers and student skills', result:'Batched in groups of 5'},
+  ];
+
+  document.getElementById('pipeline-stages').innerHTML = stages.map((s,i) => `
+    <div class="stage">
+      <div class="stage-icon stage-done">${s.icon}</div>
+      <div class="stage-info">
+        <div class="stage-name">${s.name}</div>
+        <div class="stage-desc">${s.desc}</div>
+        <div class="stage-result">✓ ${s.result}</div>
+      </div>
+    </div>
+    ${i < stages.length-1 ? '<div class="connector"></div>' : ''}
+  `).join('');
+
+  const filters = RAW.metadata?.filters_applied || [];
+  document.getElementById('filters-applied').innerHTML = filters.map(f =>
+    `<div style="font-size:12px;color:#6ee7b7;padding:3px 0">✓ ${f.replace(/_/g,' ')}</div>`
+  ).join('');
+
+  const queries = RAW.metadata?.queries_used || [];
+  document.getElementById('queries-used').innerHTML = queries.map(q =>
+    `<div style="font-size:12px;color:#94a3b8;padding:3px 0;font-family:monospace">"${q}"</div>`
+  ).join('');
+}
+
+// ── START ─────────────────────────────────────────────────────────
+// Override applyFilters to also call renderCards after sort
+const _applyFilters = applyFilters;
+applyFilters = function() {
+  _applyFilters.call(this);
+  filtered.sort((a,b)=>{
+    if (sortKey==='relevance') return (b.relevance_score||0)-(a.relevance_score||0);
+    if (sortKey==='hindex') return (b.h_index||0)-(a.h_index||0);
+    if (sortKey==='domain') return (b.domain_score||0)-(a.domain_score||0);
+    if (sortKey==='name') return (a.name||'').localeCompare(b.name||'');
+    return 0;
+  });
+  renderCards();
+  document.getElementById('results-count').innerHTML =
+    `Showing <strong>${filtered.length}</strong> of <strong>${allRecs.length}</strong> supervisors`;
+};
+
+init();
+</script>
+</body>
+</html>

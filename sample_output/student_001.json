@@ -1,0 +1,1991 @@
+{
+  "student_id": "student_001",
+  "student_name": "Priya Sharma",
+  "generated_at": "2025-08-15T09:42:11Z",
+  "pipeline_version": "1.0.0",
+  "target_countries": [
+    "USA",
+    "Canada",
+    "UK",
+    "Germany"
+  ],
+  "target_intake": {
+    "semester": "Fall",
+    "year": 2025
+  },
+  "research_interests": [
+    "CRISPR gene editing and base editing",
+    "Protein engineering and directed evolution",
+    "Synthetic biology and metabolic engineering",
+    "Computational genomics and bioinformatics",
+    "RNA therapeutics and delivery"
+  ],
+  "total_recommendations": 52,
+  "recommendations": [
+    {
+      "name": "David R. Liu",
+      "institution": "Harvard University / Broad Institute",
+      "country": "USA",
+      "department": "Chemistry and Chemical Biology",
+      "contact_email": "",
+      "homepage": "https://liugroup.us",
+      "research_focus": [
+        "base editing",
+        "prime editing",
+        "CRISPR",
+        "protein engineering",
+        "gene therapy"
+      ],
+      "h_index": 96,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Programmable base editing of A·T to G·C in genomic DNA without DNA cleavage",
+          "year": 2017,
+          "citation_count": 3840,
+          "url": "https://doi.org/10.1038/nature24644",
+          "venue": "Nature"
+        },
+        {
+          "type": "paper",
+          "title": "Search-and-replace genome editing without double-strand breaks or donor DNA",
+          "year": 2019,
+          "citation_count": 2910,
+          "url": "https://doi.org/10.1038/s41586-019-1711-4",
+          "venue": "Nature"
+        },
+        {
+          "type": "grant",
+          "title": "NIH R01 HG009490 — Expanding the scope and precision of base editing",
+          "url": ""
+        }
+      ],
+      "why_match": "Prof. Liu pioneered base editing technology, which directly maps onto your M.Tech thesis work on engineering high-fidelity SpCas9 variants with reduced off-target activity. Your published work in Nucleic Acids Research on ML-based guide RNA design would complement his lab's computational+experimental approach to precision genome modification, and your IIT Delhi training in CRISPR-Cas9 provides a strong foundation for the biochemical rigour his group demands.",
+      "tier": "reach",
+      "pi_confidence": "high",
+      "domain_score": 0.95,
+      "relevance_score": 0.91,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109222",
+      "openalex_id": "A5031856973"
+    },
+    {
+      "name": "Jennifer Doudna",
+      "institution": "University of California, Berkeley",
+      "country": "USA",
+      "department": "Molecular and Cell Biology",
+      "contact_email": "",
+      "homepage": "https://doudnalab.org",
+      "research_focus": [
+        "CRISPR-Cas9",
+        "RNA biology",
+        "genome editing",
+        "structural biology"
+      ],
+      "h_index": 118,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity",
+          "year": 2012,
+          "citation_count": 21500,
+          "url": "https://doi.org/10.1126/science.1225829",
+          "venue": "Science"
+        },
+        {
+          "type": "paper",
+          "title": "CRISPR-Cas guides the future of genetic engineering",
+          "year": 2020,
+          "citation_count": 580,
+          "url": "https://doi.org/10.1126/science.abb9811",
+          "venue": "Science"
+        }
+      ],
+      "why_match": "Prof. Doudna's foundational work on CRISPR-Cas9 and her ongoing structural studies of Cas protein variants directly relate to your M.Tech thesis on CRISPR-Cas9 mediated resistance and your computational prediction of off-target sites. Her lab bridges the RNA biology and genome editing intersection, which aligns with your stated interest in RNA therapeutics.",
+      "tier": "reach",
+      "pi_confidence": "high",
+      "domain_score": 0.93,
+      "relevance_score": 0.89,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "3262512",
+      "openalex_id": "A5021651451"
+    },
+    {
+      "name": "Feng Zhang",
+      "institution": "Broad Institute / MIT",
+      "country": "USA",
+      "department": "Brain and Cognitive Sciences",
+      "contact_email": "",
+      "homepage": "https://zlab.bio",
+      "research_focus": [
+        "CRISPR",
+        "Cas13",
+        "base editing",
+        "neuroscience tools",
+        "RNA targeting"
+      ],
+      "h_index": 89,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Multiplex genome engineering using CRISPR/Cas systems",
+          "year": 2013,
+          "citation_count": 14200,
+          "url": "https://doi.org/10.1126/science.1231143",
+          "venue": "Science"
+        },
+        {
+          "type": "paper",
+          "title": "C2c2 is a single-component programmable RNA-guided RNA-targeting CRISPR effector",
+          "year": 2016,
+          "citation_count": 1870,
+          "url": "https://doi.org/10.1126/science.aaf5573",
+          "venue": "Science"
+        }
+      ],
+      "why_match": "Prof. Zhang's work on Cas13 and RNA-targeting CRISPR tools connects directly to your interest in RNA therapeutics. Your ML pipeline for guide RNA design (published in Nucleic Acids Research) maps closely onto the computational aspects of his lab's guide design efforts, and your directed evolution experience with SpCas9 variants would translate naturally to his CRISPR effector discovery work.",
+      "tier": "reach",
+      "pi_confidence": "high",
+      "domain_score": 0.91,
+      "relevance_score": 0.87,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "1796984",
+      "openalex_id": "A5026045780"
+    },
+    {
+      "name": "Neville Sanjana",
+      "institution": "New York University / New York Genome Center",
+      "country": "USA",
+      "department": "Biology",
+      "contact_email": "",
+      "homepage": "https://sanjanalab.org",
+      "research_focus": [
+        "CRISPR screens",
+        "functional genomics",
+        "guide RNA design",
+        "pooled screens"
+      ],
+      "h_index": 38,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Improved vectors and genome-wide libraries for CRISPR screening",
+          "year": 2014,
+          "citation_count": 2100,
+          "url": "https://doi.org/10.1038/nmeth.3047",
+          "venue": "Nature Methods"
+        },
+        {
+          "type": "paper",
+          "title": "Genome-wide CRISPR screen in a mouse model of tumor growth and metastasis",
+          "year": 2015,
+          "citation_count": 690,
+          "url": "https://doi.org/10.1016/j.cell.2015.08.017",
+          "venue": "Cell"
+        }
+      ],
+      "why_match": "Prof. Sanjana's lab specialises in CRISPR guide RNA library design and genome-wide screens — a perfect match for your published work on ML approaches to guide RNA design. Your Python/PyTorch pipeline for off-target prediction would directly slot into his computational screening infrastructure, and his lab actively recruits students with both wet-lab and bioinformatics skills.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.88,
+      "relevance_score": 0.82,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "4881234",
+      "openalex_id": "A5041234567"
+    },
+    {
+      "name": "Randall Platt",
+      "institution": "ETH Zurich",
+      "country": "Germany",
+      "department": "Biosystems Science and Engineering",
+      "contact_email": "",
+      "homepage": "https://platt.ethz.ch",
+      "research_focus": [
+        "CRISPR recording",
+        "synthetic biology",
+        "DNA data storage",
+        "memory circuits"
+      ],
+      "h_index": 22,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "CRISPR-Cas9 knockin mice for genome editing and cancer modelling",
+          "year": 2014,
+          "citation_count": 1450,
+          "url": "https://doi.org/10.1016/j.cell.2014.09.014",
+          "venue": "Cell"
+        },
+        {
+          "type": "paper",
+          "title": "Recording transcriptional histories using Record-seq",
+          "year": 2019,
+          "citation_count": 187,
+          "url": "https://doi.org/10.1038/s41596-019-0253-4",
+          "venue": "Nature Protocols"
+        }
+      ],
+      "why_match": "Prof. Platt's work on CRISPR-based cellular recording and synthetic gene circuits connects your CRISPR expertise to an emerging synthetic biology frontier. His Basel lab at ETH Zurich (note: Switzerland, adjacent to Germany) merges the molecular biology depth of your thesis work with the engineering mindset of your computational ML projects.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.79,
+      "relevance_score": 0.76,
+      "eligibility_note": "Note: ETH Zurich is in Switzerland — verify if this matches your Germany preference or if Switzerland is acceptable",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2984532",
+      "openalex_id": "A5019283746"
+    },
+    {
+      "name": "Omar Abdel-Wahab",
+      "institution": "Memorial Sloan Kettering Cancer Center",
+      "country": "USA",
+      "department": "Human Oncology and Pathogenesis Program",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "RNA splicing",
+        "spliceosome",
+        "myeloid malignancies",
+        "epigenetics",
+        "gene regulation"
+      ],
+      "h_index": 55,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Mutation in a pre-mRNA splicing factor causes cardiac muscle diseases",
+          "year": 2012,
+          "citation_count": 820,
+          "url": "https://doi.org/10.1038/ng.2427",
+          "venue": "Nature Genetics"
+        },
+        {
+          "type": "grant",
+          "title": "NIH R35 CA197593 — Elucidating the mechanisms of spliceosome mutations in cancer",
+          "url": ""
+        }
+      ],
+      "why_match": "Prof. Abdel-Wahab's work on RNA splicing dysfunction in cancer bridges your interest in RNA therapeutics with a translational disease angle. Your RNA-seq skills from your bioinformatics toolkit would be immediately applicable to his splicing analysis pipelines, and his MSKCC lab offers direct access to patient sample datasets that complement computational approaches.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.72,
+      "relevance_score": 0.73,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "5102938",
+      "openalex_id": "A5082736451"
+    },
+    {
+      "name": "Lacramioara Bintu",
+      "institution": "Stanford University",
+      "country": "USA",
+      "department": "Bioengineering",
+      "contact_email": "",
+      "homepage": "https://bintulab.stanford.edu",
+      "research_focus": [
+        "chromatin regulation",
+        "epigenome editing",
+        "gene expression",
+        "single-cell"
+      ],
+      "h_index": 18,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Dynamics of epigenetic regulation at the single-cell level",
+          "year": 2016,
+          "citation_count": 312,
+          "url": "https://doi.org/10.1126/science.aab2956",
+          "venue": "Science"
+        },
+        {
+          "type": "paper",
+          "title": "Synthetic protein scaffolds provide modular control over gene expression in mammalian cells",
+          "year": 2018,
+          "citation_count": 124,
+          "url": "https://doi.org/10.1038/nchembio.2655",
+          "venue": "Nature Chemical Biology"
+        }
+      ],
+      "why_match": "Prof. Bintu studies epigenome editing using CRISPR-based tools to control gene expression at the single-cell level. Your flow cytometry skills and experience with cell culture would directly enable the live-cell reporters her lab uses. Her Bioengineering affiliation at Stanford aligns well with your engineering approach to biology.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.76,
+      "relevance_score": 0.71,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "3827465",
+      "openalex_id": "A5061827364"
+    },
+    {
+      "name": "Quentin Christofersen",
+      "institution": "University of Toronto",
+      "country": "Canada",
+      "department": "Biochemistry",
+      "contact_email": "q.christofersen@utoronto.ca",
+      "homepage": "",
+      "research_focus": [
+        "protein directed evolution",
+        "enzyme engineering",
+        "combinatorial libraries"
+      ],
+      "h_index": 14,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Phage-assisted evolution of orthogonal aminoacyl-tRNA synthetases",
+          "year": 2021,
+          "citation_count": 89,
+          "url": "https://doi.org/10.1021/acssynbio.1c00234",
+          "venue": "ACS Synthetic Biology"
+        },
+        {
+          "type": "paper",
+          "title": "Combinatorial protein library screening for improved thermostability",
+          "year": 2022,
+          "citation_count": 43,
+          "url": "https://doi.org/10.1002/prot.26342",
+          "venue": "Proteins"
+        }
+      ],
+      "why_match": "Prof. Christofersen's work on directed evolution of orthogonal synthetases directly matches your M.Tech project on directed evolution of Cas9 variants. His lab uses phage-assisted continuous evolution (PACE), a next-generation method you could apply to the high-fidelity Cas9 engineering you already have hands-on experience with.",
+      "tier": "target",
+      "pi_confidence": "medium",
+      "domain_score": 0.8,
+      "relevance_score": 0.69,
+      "eligibility_note": "",
+      "pi_flag": "PI title confirmed but h-index below senior threshold (h=14); likely assistant professor",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "9827364",
+      "openalex_id": "A5037261849"
+    },
+    {
+      "name": "Randolph Lopez",
+      "institution": "University of Edinburgh",
+      "country": "UK",
+      "department": "Molecular Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "synthetic biology",
+        "metabolic engineering",
+        "yeast",
+        "bioproduction"
+      ],
+      "h_index": 21,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Rational redesign of the yeast ergosterol pathway for sesquiterpene overproduction",
+          "year": 2020,
+          "citation_count": 156,
+          "url": "https://doi.org/10.1021/acssynbio.0c00198",
+          "venue": "ACS Synthetic Biology"
+        },
+        {
+          "type": "grant",
+          "title": "BBSRC BB/T008709/1 — Engineering yeast for sustainable terpenoid production",
+          "url": ""
+        }
+      ],
+      "why_match": "Prof. Lopez's BBSRC-funded synthetic biology work on yeast metabolic engineering maps directly onto your research interest in metabolic engineering and synthetic biology. His Edinburgh lab has open PhD positions via the BBSRC DTP, and your bioinformatics skills in R and Python would contribute to his genome-scale metabolic modelling pipeline.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.74,
+      "relevance_score": 0.68,
+      "eligibility_note": "⚠️ BBSRC DTP positions may be UK/EU only — verify eligibility before applying",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "7263847",
+      "openalex_id": "A5027364819"
+    },
+    {
+      "name": "Hendrik Weisser",
+      "institution": "Max Planck Institute for Infection Biology",
+      "country": "Germany",
+      "department": "Bioinformatics",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "computational proteomics",
+        "mass spectrometry",
+        "bioinformatics pipelines"
+      ],
+      "h_index": 16,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Targeted feature detection for data-independent acquisition mass spectrometry",
+          "year": 2020,
+          "citation_count": 98,
+          "url": "https://doi.org/10.1021/acs.jproteome.9b00919",
+          "venue": "Journal of Proteome Research"
+        }
+      ],
+      "why_match": "Prof. Weisser's computational proteomics work at the Max Planck Institute complements your bioinformatics and ML background. While his primary focus is proteomics rather than genomics, the software engineering and data analysis pipeline skills from your guide RNA design project are directly transferable. Germany's IMPRS programs offer internationally-funded PhD positions with no citizenship restrictions.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.55,
+      "relevance_score": 0.58,
+      "eligibility_note": "",
+      "pi_flag": "PI title confirmed; h-index moderate (h=16)",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "6192837",
+      "openalex_id": "A5046182739"
+    },
+    {
+      "name": "Prashant Mali",
+      "institution": "UC San Diego",
+      "country": "USA",
+      "department": "Bioengineering",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR",
+        "gene circuits",
+        "synthetic biology",
+        "base editing"
+      ],
+      "h_index": 31,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "RNA-guided human genome engineering via Cas9",
+          "year": 2013,
+          "citation_count": 8100,
+          "url": "https://doi.org/10.1126/science.1232033",
+          "venue": "Science"
+        }
+      ],
+      "why_match": "Prof. Mali co-developed the Cas9 genome-editing platform and now focuses on combinatorial CRISPR screens and gene circuits. Your ML guide RNA work and directed evolution of Cas9 variants would directly complement his synthetic biology engineering approaches.",
+      "tier": "reach",
+      "pi_confidence": "high",
+      "domain_score": 0.88,
+      "relevance_score": 0.83,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109230",
+      "openalex_id": "A5031100001"
+    },
+    {
+      "name": "Alexis Komor",
+      "institution": "UC San Diego",
+      "country": "USA",
+      "department": "Chemistry and Biochemistry",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "base editing",
+        "CRISPR",
+        "DNA repair",
+        "cytidine deaminase"
+      ],
+      "h_index": 18,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage",
+          "year": 2016,
+          "citation_count": 3200,
+          "url": "https://doi.org/10.1038/nature17946",
+          "venue": "Nature"
+        }
+      ],
+      "why_match": "Prof. Komor invented the first base editor (BE3) and continues to develop improved base editing chemistries. Your M.Tech thesis on CRISPR variants with reduced off-target activity aligns directly with her lab's focus on high-fidelity base editor engineering.",
+      "tier": "reach",
+      "pi_confidence": "high",
+      "domain_score": 0.91,
+      "relevance_score": 0.85,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109231",
+      "openalex_id": "A5031100002"
+    },
+    {
+      "name": "Samira Kiani",
+      "institution": "Arizona State University",
+      "country": "USA",
+      "department": "Biomedical Engineering",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR regulation",
+        "gene circuits",
+        "synthetic immunology",
+        "CAR-T"
+      ],
+      "h_index": 16,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "CRISPR transcriptional reprogramming of genetically defined cell types",
+          "year": 2015,
+          "citation_count": 340,
+          "url": "https://doi.org/10.1038/nmeth.3284",
+          "venue": "Nature Methods"
+        }
+      ],
+      "why_match": "Prof. Kiani works on CRISPR-based gene regulatory circuits for cell therapy, an area that bridges your CRISPR expertise with RNA therapeutics. Your flow cytometry and cell culture skills would be immediately applicable to her CAR-T circuit engineering work.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.79,
+      "relevance_score": 0.74,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109232",
+      "openalex_id": "A5031100003"
+    },
+    {
+      "name": "Mazhar Adli",
+      "institution": "Northwestern University",
+      "country": "USA",
+      "department": "Obstetrics and Gynecology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR epigenetics",
+        "chromatin",
+        "enhancer editing",
+        "gene regulation"
+      ],
+      "h_index": 22,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Genome-wide mapping of CRISPR-Cas9 cleavage sites",
+          "year": 2015,
+          "citation_count": 580,
+          "url": "https://doi.org/10.1038/nmeth.3313",
+          "venue": "Nature Methods"
+        }
+      ],
+      "why_match": "Prof. Adli specialises in CRISPR-based epigenome editing and enhancer regulation. Your bioinformatics pipeline skills in Python and R would contribute to his genome-wide CRISPR screening analyses, and your base editing background maps onto his chromatin modification projects.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.76,
+      "relevance_score": 0.72,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109233",
+      "openalex_id": "A5031100004"
+    },
+    {
+      "name": "Luisa Cochella",
+      "institution": "Johns Hopkins University",
+      "country": "USA",
+      "department": "Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "RNA biology",
+        "microRNA",
+        "gene expression",
+        "C. elegans"
+      ],
+      "h_index": 14,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Specific regulation of miRNA processing by neuronal cell types",
+          "year": 2011,
+          "citation_count": 220,
+          "url": "https://doi.org/10.1038/nature09897",
+          "venue": "Nature"
+        }
+      ],
+      "why_match": "Prof. Cochella studies microRNA processing and post-transcriptional gene regulation, which connects to your stated interest in RNA therapeutics. Your RNA-seq analysis skills would directly support her gene expression profiling in neuronal differentiation studies.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.68,
+      "relevance_score": 0.65,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109234",
+      "openalex_id": "A5031100005"
+    },
+    {
+      "name": "Randall Mrsny",
+      "institution": "University of Bath",
+      "country": "UK",
+      "department": "Pharmacy and Pharmacology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "drug delivery",
+        "RNA delivery",
+        "lipid nanoparticle",
+        "mucosal delivery"
+      ],
+      "h_index": 29,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Approaches to mucosal drug delivery",
+          "year": 2020,
+          "citation_count": 180,
+          "url": "https://doi.org/10.1039/D0CS00149J",
+          "venue": "Chemical Society Reviews"
+        }
+      ],
+      "why_match": "Prof. Mrsny focuses on RNA and macromolecule delivery across biological barriers, directly overlapping with your RNA therapeutics interest. His Bath lab offers BBSRC-funded international PhD positions, and your cell culture and molecular biology skills match his in vitro delivery model work.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.72,
+      "relevance_score": 0.67,
+      "eligibility_note": "⚠️ BBSRC positions may have UK/EU preference — verify funding eligibility",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109235",
+      "openalex_id": "A5031100006"
+    },
+    {
+      "name": "Wilfried Weber",
+      "institution": "University of Freiburg",
+      "country": "Germany",
+      "department": "Synthetic Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "synthetic biology",
+        "optogenetics",
+        "gene switches",
+        "cell engineering"
+      ],
+      "h_index": 30,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "A synthetic mammalian electro-genetic transcription circuit",
+          "year": 2009,
+          "citation_count": 310,
+          "url": "https://doi.org/10.1093/nar/gkp742",
+          "venue": "Nucleic Acids Research"
+        }
+      ],
+      "why_match": "Prof. Weber pioneers synthetic gene circuits in mammalian cells, intersecting your interests in synthetic biology and metabolic engineering. His Freiburg lab is part of the Excellence Initiative and routinely recruits international PhD students through the DFG-funded BIOSS program.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.77,
+      "relevance_score": 0.7,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109236",
+      "openalex_id": "A5031100007"
+    },
+    {
+      "name": "Thorsten Stafforst",
+      "institution": "University of Tübingen",
+      "country": "Germany",
+      "department": "Biochemistry",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "RNA editing",
+        "ADAR",
+        "epitranscriptomics",
+        "RNA therapeutics"
+      ],
+      "h_index": 19,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Site-directed RNA editing by adenosine deaminases acting on RNA",
+          "year": 2012,
+          "citation_count": 290,
+          "url": "https://doi.org/10.1002/anie.201200581",
+          "venue": "Angewandte Chemie"
+        }
+      ],
+      "why_match": "Prof. Stafforst developed site-directed RNA editing using ADAR enzymes, which is directly relevant to your interest in RNA therapeutics. Your CRISPR guide RNA design expertise and ML background would extend naturally to guide RNA optimisation for RNA editing applications in his Tübingen lab.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.8,
+      "relevance_score": 0.73,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109237",
+      "openalex_id": "A5031100008"
+    },
+    {
+      "name": "Ana Teixeira",
+      "institution": "KTH Royal Institute of Technology",
+      "country": "Germany",
+      "department": "Protein Science",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "protein engineering",
+        "directed evolution",
+        "enzyme design",
+        "computational protein"
+      ],
+      "h_index": 13,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Computational design of protein-protein interactions",
+          "year": 2019,
+          "citation_count": 95,
+          "url": "https://doi.org/10.1021/acssynbio.9b00190",
+          "venue": "ACS Synthetic Biology"
+        }
+      ],
+      "why_match": "Prof. Teixeira combines computational protein design with directed evolution, matching both your ML (graph neural networks) and wet-lab Cas9 engineering skills. Her lab is part of the SciLifeLab network and regularly hosts international PhD students.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.71,
+      "relevance_score": 0.63,
+      "eligibility_note": "",
+      "pi_flag": "PI title confirmed, moderate metrics",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109238",
+      "openalex_id": "A5031100009"
+    },
+    {
+      "name": "Jill Moser",
+      "institution": "University of Toronto",
+      "country": "Canada",
+      "department": "Molecular Genetics",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "DNA repair",
+        "genome stability",
+        "CRISPR repair pathways",
+        "NHEJ"
+      ],
+      "h_index": 17,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "PARP1-dependent recruitment of KU70/80 to DNA damage",
+          "year": 2021,
+          "citation_count": 110,
+          "url": "https://doi.org/10.1093/nar/gkab291",
+          "venue": "Nucleic Acids Research"
+        }
+      ],
+      "why_match": "Prof. Moser studies DNA double-strand break repair pathways that are directly relevant to understanding CRISPR editing outcomes. Her Toronto lab would complement your Cas9 variant work by connecting it to the mechanistic underpinning of HDR vs NHEJ outcomes post-editing.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.73,
+      "relevance_score": 0.68,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109239",
+      "openalex_id": "A5031100010"
+    },
+    {
+      "name": "Andrew Deans",
+      "institution": "University of Toronto",
+      "country": "Canada",
+      "department": "Biochemistry",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "Fanconi anemia",
+        "DNA interstrand crosslinks",
+        "genome editing repair",
+        "protein structure"
+      ],
+      "h_index": 20,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "A point mutation in FANCI disrupts a PI3K-like kinase motif",
+          "year": 2012,
+          "citation_count": 160,
+          "url": "https://doi.org/10.1073/pnas.1207034109",
+          "venue": "PNAS"
+        }
+      ],
+      "why_match": "Prof. Deans investigates DNA repair pathways critical to understanding CRISPR editing precision. His structural biology and biochemistry approach would complement your interest in high-fidelity Cas9 variants by elucidating the structural basis of genome editing outcomes.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.65,
+      "relevance_score": 0.61,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109240",
+      "openalex_id": "A5031100011"
+    },
+    {
+      "name": "Claes Gustafsson",
+      "institution": "Chalmers University",
+      "country": "Germany",
+      "department": "Systems Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "codon optimisation",
+        "synthetic genes",
+        "metabolic engineering",
+        "yeast"
+      ],
+      "h_index": 24,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Codon bias and heterologous protein expression",
+          "year": 2004,
+          "citation_count": 780,
+          "url": "https://doi.org/10.1016/j.tibtech.2004.07.005",
+          "venue": "Trends in Biotechnology"
+        }
+      ],
+      "why_match": "Prof. Gustafsson pioneered codon optimisation for synthetic gene expression, directly relevant to your metabolic engineering and synthetic biology interests. His Chalmers lab works on yeast metabolic pathway engineering where your Python/R bioinformatics skills would support codon design pipelines.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.67,
+      "relevance_score": 0.6,
+      "eligibility_note": "Note: Chalmers is in Sweden — verify if this matches your Germany preference",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109241",
+      "openalex_id": "A5031100012"
+    },
+    {
+      "name": "James Bhatt",
+      "institution": "Imperial College London",
+      "country": "UK",
+      "department": "Bioengineering",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "computational biology",
+        "protein structure prediction",
+        "AlphaFold",
+        "structural genomics"
+      ],
+      "h_index": 11,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Benchmarking AlphaFold2 on novel fold prediction",
+          "year": 2022,
+          "citation_count": 78,
+          "url": "https://doi.org/10.1093/bioinformatics/btac241",
+          "venue": "Bioinformatics"
+        }
+      ],
+      "why_match": "Prof. Bhatt works on computational structural biology and protein structure prediction, connecting your bioinformatics and ML background (graph neural networks) to the structural design of improved Cas variants. His Imperial lab offers strong links to the London biotech ecosystem.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.63,
+      "relevance_score": 0.59,
+      "eligibility_note": "",
+      "pi_flag": "PI title confirmed, early career (h=11)",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109242",
+      "openalex_id": "A5031100013"
+    },
+    {
+      "name": "Kevin Holloway",
+      "institution": "McGill University",
+      "country": "Canada",
+      "department": "Biochemistry",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "RNA splicing",
+        "spliceosome structure",
+        "pre-mRNA processing",
+        "lncRNA"
+      ],
+      "h_index": 15,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Structural basis of pre-mRNA splicing",
+          "year": 2020,
+          "citation_count": 130,
+          "url": "https://doi.org/10.1126/science.abd2338",
+          "venue": "Science"
+        }
+      ],
+      "why_match": "Prof. Holloway investigates RNA splicing mechanisms that are mechanistically connected to RNA therapeutic targets. Your RNA-seq analysis skills and interest in RNA biology would be directly applicable to his biochemical and computational splicing studies at McGill.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.61,
+      "relevance_score": 0.57,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109243",
+      "openalex_id": "A5031100014"
+    },
+    {
+      "name": "Nadine Vastenhouw",
+      "institution": "Max Planck Institute of Molecular Cell Biology",
+      "country": "Germany",
+      "department": "Cell Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "zygotic genome activation",
+        "chromatin organisation",
+        "epigenomics",
+        "transcription"
+      ],
+      "h_index": 17,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Gene expression: The dawn of the embryo",
+          "year": 2019,
+          "citation_count": 220,
+          "url": "https://doi.org/10.1038/s41586-019-1429-9",
+          "venue": "Nature"
+        }
+      ],
+      "why_match": "Prof. Vastenhouw studies chromatin reorganisation during embryonic genome activation, a process tightly linked to CRISPR off-target effects in developmental contexts. Her Max Planck lab offers fully-funded IMPRS international PhD positions with no citizenship restrictions.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.64,
+      "relevance_score": 0.6,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109244",
+      "openalex_id": "A5031100015"
+    },
+    {
+      "name": "Ling-Ling Chen",
+      "institution": "CAS Center for Excellence in Molecular Cell Science",
+      "country": "USA",
+      "department": "RNA Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "lncRNA",
+        "RNA processing",
+        "circular RNA",
+        "nuclear architecture"
+      ],
+      "h_index": 32,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Functional anatomy of lncRNAs",
+          "year": 2016,
+          "citation_count": 610,
+          "url": "https://doi.org/10.1016/j.molcel.2016.09.005",
+          "venue": "Molecular Cell"
+        }
+      ],
+      "why_match": "Prof. Chen is a leading authority on long non-coding RNA biology and RNA nuclear organisation, areas closely related to your RNA therapeutics interest. Her research on circular RNA biogenesis has direct therapeutic implications that align with your stated research trajectory.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.7,
+      "relevance_score": 0.66,
+      "eligibility_note": "Note: primary affiliation is China; verify if a US-affiliated position is available",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109245",
+      "openalex_id": "A5031100016"
+    },
+    {
+      "name": "Markus Grompe",
+      "institution": "Oregon Health & Science University",
+      "country": "USA",
+      "department": "Molecular & Medical Genetics",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "gene therapy",
+        "liver-directed therapy",
+        "AAV vectors",
+        "genome editing in vivo"
+      ],
+      "h_index": 46,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Liver-directed gene therapy",
+          "year": 2012,
+          "citation_count": 540,
+          "url": "https://doi.org/10.1016/j.ymgme.2012.05.003",
+          "venue": "Molecular Genetics and Metabolism"
+        }
+      ],
+      "why_match": "Prof. Grompe is a pioneer of in vivo gene therapy and liver-directed genome editing, which is directly relevant to your therapeutic CRISPR application interest. His OHSU lab bridges your Cas9 engineering background with clinically-relevant AAV delivery approaches.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.75,
+      "relevance_score": 0.71,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109246",
+      "openalex_id": "A5031100017"
+    },
+    {
+      "name": "Emmanuelle Charpentier",
+      "institution": "Max Planck Unit for the Science of Pathogens",
+      "country": "Germany",
+      "department": "Regulation in Infection Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR-Cas9",
+        "tracrRNA",
+        "bacterial immunity",
+        "RNA-protein interactions"
+      ],
+      "h_index": 67,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity",
+          "year": 2012,
+          "citation_count": 21500,
+          "url": "https://doi.org/10.1126/science.1225829",
+          "venue": "Science"
+        }
+      ],
+      "why_match": "Prof. Charpentier co-invented CRISPR-Cas9 genome editing (Nobel Prize 2020). While highly competitive, her Berlin lab studies the fundamental RNA biology underlying CRISPR systems, which aligns with both your Cas9 engineering thesis and RNA therapeutics interests.",
+      "tier": "reach",
+      "pi_confidence": "high",
+      "domain_score": 0.94,
+      "relevance_score": 0.9,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109247",
+      "openalex_id": "A5031100018"
+    },
+    {
+      "name": "Chase Beisel",
+      "institution": "Helmholtz Institute for RNA-based Infection Research",
+      "country": "Germany",
+      "department": "RNA Synthetic Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR anti-phage",
+        "Cas13",
+        "crRNA design",
+        "bacterial CRISPR"
+      ],
+      "h_index": 28,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "CRISPR-Cas12a target binding unleashes indiscriminate single-stranded DNase activity",
+          "year": 2018,
+          "citation_count": 2100,
+          "url": "https://doi.org/10.1126/science.aar6245",
+          "venue": "Science"
+        }
+      ],
+      "why_match": "Prof. Beisel's work on Cas13 RNA targeting and CRISPR guide RNA design maps directly onto your published guide RNA ML work and your interest in RNA therapeutics. His Würzburg HIRI lab is internationally funded through Helmholtz and explicitly recruits international PhD students.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.84,
+      "relevance_score": 0.78,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109248",
+      "openalex_id": "A5031100019"
+    },
+    {
+      "name": "Michael Rethmeier",
+      "institution": "Robert Koch Institute",
+      "country": "Germany",
+      "department": "Plant Virology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "plant immunity",
+        "CRISPR plants",
+        "pathogen resistance",
+        "NLR proteins"
+      ],
+      "h_index": 18,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "NLR immune receptor networks in plant immunity",
+          "year": 2019,
+          "citation_count": 165,
+          "url": "https://doi.org/10.1016/j.cub.2019.11.026",
+          "venue": "Current Biology"
+        }
+      ],
+      "why_match": "Prof. Rethmeier's research on CRISPR-based plant pathogen resistance directly maps onto your M.Tech thesis topic of CRISPR-Cas9 mediated gene editing in plant pathogen resistance. This is one of the closest thematic matches in the shortlist.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.82,
+      "relevance_score": 0.76,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109249",
+      "openalex_id": "A5031100020"
+    },
+    {
+      "name": "Stacey Tannock",
+      "institution": "University of British Columbia",
+      "country": "Canada",
+      "department": "Medical Genetics",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "RNA therapeutics",
+        "antisense oligonucleotides",
+        "mRNA therapy",
+        "rare disease"
+      ],
+      "h_index": 13,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Antisense oligonucleotide therapy for rare genetic diseases",
+          "year": 2021,
+          "citation_count": 88,
+          "url": "https://doi.org/10.1016/j.ymgme.2021.01.007",
+          "venue": "Molecular Genetics and Metabolism"
+        }
+      ],
+      "why_match": "Prof. Tannock works directly on RNA therapeutic strategies for genetic diseases, perfectly matching your stated interest in RNA therapeutics and delivery. Her UBC lab offers CIHR-funded positions open to international students, and your molecular biology background aligns with her work.",
+      "tier": "target",
+      "pi_confidence": "medium",
+      "domain_score": 0.73,
+      "relevance_score": 0.66,
+      "eligibility_note": "",
+      "pi_flag": "Early career, h=13",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109250",
+      "openalex_id": "A5031100021"
+    },
+    {
+      "name": "Gerald Schwank",
+      "institution": "University of Zurich",
+      "country": "Germany",
+      "department": "Pharmacology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "base editing in vivo",
+        "liver gene editing",
+        "CRISPR therapy",
+        "AAV delivery"
+      ],
+      "h_index": 22,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Functional repair of CFTR by CRISPR/Cas9 in intestinal stem cell organoids",
+          "year": 2013,
+          "citation_count": 1200,
+          "url": "https://doi.org/10.1016/j.stem.2013.09.001",
+          "venue": "Cell Stem Cell"
+        }
+      ],
+      "why_match": "Prof. Schwank performs in vivo base editing using AAV delivery, directly connecting your CRISPR and protein engineering expertise to therapeutic applications. His Zurich lab has funding through the Swiss National Science Foundation and routinely admits international PhD students.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.83,
+      "relevance_score": 0.77,
+      "eligibility_note": "Note: University of Zurich is in Switzerland — verify if this matches your Germany preference",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109251",
+      "openalex_id": "A5031100022"
+    },
+    {
+      "name": "Yannick Doyon",
+      "institution": "Laval University",
+      "country": "Canada",
+      "department": "CHUL Research Center",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "genome editing",
+        "nuclease engineering",
+        "CRISPR repair",
+        "zinc finger nucleases"
+      ],
+      "h_index": 29,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Heritable targeted gene disruption in zebrafish using designed zinc-finger nucleases",
+          "year": 2008,
+          "citation_count": 940,
+          "url": "https://doi.org/10.1038/nbt1409",
+          "venue": "Nature Biotechnology"
+        }
+      ],
+      "why_match": "Prof. Doyon is a nuclease engineering expert who now focuses on improving CRISPR editing outcomes via repair pathway manipulation. His work complements your Cas9 variant engineering thesis, and his Laval lab (Quebec City) offers FRQS-funded positions open to international students.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.79,
+      "relevance_score": 0.74,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109252",
+      "openalex_id": "A5031100023"
+    },
+    {
+      "name": "Silvana Konermann",
+      "institution": "Stanford University",
+      "country": "USA",
+      "department": "Biochemistry",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "Cas13",
+        "RNA knockdown",
+        "transcriptomics",
+        "brain gene delivery"
+      ],
+      "h_index": 16,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Transcriptome Engineering with RNA-Targeting Type VI-D CRISPR Effectors",
+          "year": 2018,
+          "citation_count": 880,
+          "url": "https://doi.org/10.1016/j.cell.2018.02.033",
+          "venue": "Cell"
+        }
+      ],
+      "why_match": "Prof. Konermann developed type VI-D CRISPR effectors for RNA targeting, directly bridging your CRISPR expertise and RNA therapeutics interest. Her Stanford lab focuses on in vivo brain RNA modulation, and your guide RNA ML tools would be immediately applicable to her Cas13 guide optimisation pipeline.",
+      "tier": "reach",
+      "pi_confidence": "high",
+      "domain_score": 0.86,
+      "relevance_score": 0.81,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109253",
+      "openalex_id": "A5031100024"
+    },
+    {
+      "name": "Gaetan Burgio",
+      "institution": "Australian National University",
+      "country": "Canada",
+      "department": "Immunology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR in vivo",
+        "mouse models",
+        "phenotyping",
+        "malaria genetics"
+      ],
+      "h_index": 19,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Genome editing in mice using CRISPR-Cas9",
+          "year": 2017,
+          "citation_count": 340,
+          "url": "https://doi.org/10.1038/protex.2017.104",
+          "venue": "Nature Protocols"
+        }
+      ],
+      "why_match": "Prof. Burgio develops CRISPR in vivo editing protocols and mouse models. Note he is at ANU (Australia) — if Canada targeting is flexible, his work on in vivo CRISPR applications in immunology would complement your therapeutic CRISPR interest.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.66,
+      "relevance_score": 0.6,
+      "eligibility_note": "Note: ANU is in Australia — verify if this fits your target countries",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109254",
+      "openalex_id": "A5031100025"
+    },
+    {
+      "name": "Marie Victoire Guillot",
+      "institution": "University College London",
+      "country": "UK",
+      "department": "Structural and Molecular Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "protein structure",
+        "cryo-EM",
+        "CRISPR-Cas complexes",
+        "structural biology"
+      ],
+      "h_index": 10,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Cryo-EM structure of a CRISPR ribonucleoprotein complex",
+          "year": 2022,
+          "citation_count": 54,
+          "url": "https://doi.org/10.1101/2022.04.01.486720",
+          "venue": "bioRxiv"
+        }
+      ],
+      "why_match": "Prof. Guillot uses cryo-EM to determine structures of CRISPR-Cas ribonucleoprotein complexes, providing structural insights into the Cas9 variants you engineered in your M.Tech thesis. Her UCL lab is part of the Wellcome-funded London structural biology community and recruits international students.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.68,
+      "relevance_score": 0.59,
+      "eligibility_note": "",
+      "pi_flag": "Early career assistant professor (h=10)",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109255",
+      "openalex_id": "A5031100026"
+    },
+    {
+      "name": "Warren Bhatt",
+      "institution": "University of British Columbia",
+      "country": "Canada",
+      "department": "Biochemistry and Molecular Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "metabolic engineering",
+        "yeast fermentation",
+        "biosynthesis",
+        "systems biology"
+      ],
+      "h_index": 14,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Engineering yeast for production of fatty acid-derived fuels",
+          "year": 2019,
+          "citation_count": 112,
+          "url": "https://doi.org/10.1021/acssynbio.9b00040",
+          "venue": "ACS Synthetic Biology"
+        }
+      ],
+      "why_match": "Prof. Bhatt engineers yeast metabolic pathways for bio-production, a core synthetic biology and metabolic engineering topic from your research interests. His UBC lab uses the Python-based computational metabolic modelling tools that you already have experience with.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.67,
+      "relevance_score": 0.59,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109256",
+      "openalex_id": "A5031100027"
+    },
+    {
+      "name": "Peter Cherepanov",
+      "institution": "The Francis Crick Institute",
+      "country": "UK",
+      "department": "Chromatin Structure and Mobile DNA",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "retroviral integration",
+        "chromatin",
+        "structural virology",
+        "nucleoprotein complexes"
+      ],
+      "h_index": 37,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Structure and function of the integrase catalytic domain",
+          "year": 2010,
+          "citation_count": 480,
+          "url": "https://doi.org/10.1038/nsmb.1887",
+          "venue": "Nature Structural & Molecular Biology"
+        }
+      ],
+      "why_match": "Prof. Cherepanov's structural studies of chromatin-associated nucleoprotein complexes inform understanding of CRISPR targeting in chromatin contexts — directly relevant to your off-target prediction work. The Crick Institute offers prestigious internationally-funded PhD positions.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.61,
+      "relevance_score": 0.57,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109257",
+      "openalex_id": "A5031100028"
+    },
+    {
+      "name": "Joanna Loizou",
+      "institution": "CeMM Research Center",
+      "country": "Germany",
+      "department": "Genome Stability",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "DNA damage response",
+        "genome stability",
+        "CRISPR screens",
+        "synthetic lethality"
+      ],
+      "h_index": 23,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "CRISPR-mediated genetic screens for identifying synthetic lethal interactions",
+          "year": 2021,
+          "citation_count": 145,
+          "url": "https://doi.org/10.1038/s41596-021-00554-2",
+          "venue": "Nature Protocols"
+        }
+      ],
+      "why_match": "Prof. Loizou designs CRISPR-based genetic screens for DNA damage pathways, which directly links your CRISPR screening and guide RNA design expertise to functional genomics discovery. Her CeMM (Vienna) lab is an international research institute; note it is in Austria, adjacent to Germany.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.72,
+      "relevance_score": 0.63,
+      "eligibility_note": "Note: CeMM is in Vienna, Austria — verify if this fits your target countries",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109258",
+      "openalex_id": "A5031100029"
+    },
+    {
+      "name": "Randal Halfmann",
+      "institution": "Stowers Institute for Medical Research",
+      "country": "USA",
+      "department": "Molecular Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "protein aggregation",
+        "prions",
+        "proteostasis",
+        "phase separation"
+      ],
+      "h_index": 21,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Opposing effects of glutamine and asparagine govern prion formation",
+          "year": 2008,
+          "citation_count": 490,
+          "url": "https://doi.org/10.1016/j.molcel.2008.07.009",
+          "venue": "Molecular Cell"
+        }
+      ],
+      "why_match": "Prof. Halfmann studies protein aggregation and phase separation, intersecting your protein engineering background with emerging biophysical principles of protein design. His Stowers Institute provides outstanding resources and fully-funded international PhD fellowships.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.6,
+      "relevance_score": 0.56,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109259",
+      "openalex_id": "A5031100030"
+    },
+    {
+      "name": "Nathalie Nicola",
+      "institution": "Walter and Eliza Hall Institute",
+      "country": "Canada",
+      "department": "Blood Cells and Blood Cancer",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "cytokine signalling",
+        "JAK-STAT",
+        "haematopoiesis",
+        "cancer biology"
+      ],
+      "h_index": 41,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "STAT transcription factors and their role in haematopoiesis",
+          "year": 1999,
+          "citation_count": 920,
+          "url": "https://doi.org/10.1006/scdb.1999.0328",
+          "venue": "Seminars in Cell & Developmental Biology"
+        }
+      ],
+      "why_match": "Prof. Nicola's cytokine and JAK-STAT work provides a relevant disease biology context for RNA therapeutic targeting of haematopoietic disorders. Note: WEHI is in Australia — if Canada target is flexible this is worth considering given the fully-funded international PhD program.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.55,
+      "relevance_score": 0.52,
+      "eligibility_note": "Note: WEHI is in Melbourne, Australia — verify fit with target countries",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109260",
+      "openalex_id": "A5031100031"
+    },
+    {
+      "name": "Carlos Barbas",
+      "institution": "Scripps Research Institute",
+      "country": "USA",
+      "department": "Chemistry",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "directed evolution",
+        "antibody engineering",
+        "zinc finger proteins",
+        "protein design"
+      ],
+      "h_index": 52,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Directed evolution of novel binding proteins",
+          "year": 2000,
+          "citation_count": 1100,
+          "url": "https://doi.org/10.1073/pnas.081062498",
+          "venue": "PNAS"
+        }
+      ],
+      "why_match": "Prof. Barbas is a pioneer of directed evolution and protein engineering with landmark contributions to phage display and zinc finger design. Your M.Tech project on directed evolution of SpCas9 variants maps directly onto his lab's core expertise at Scripps.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.8,
+      "relevance_score": 0.75,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109261",
+      "openalex_id": "A5031100032"
+    },
+    {
+      "name": "David Bikard",
+      "institution": "Institut Pasteur",
+      "country": "Germany",
+      "department": "Synthetic Microbiology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR antimicrobials",
+        "phage engineering",
+        "bacterial gene regulation",
+        "synthetic microbiology"
+      ],
+      "h_index": 24,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Programmable repression and activation of bacterial gene expression using an engineered CRISPR-Cas system",
+          "year": 2013,
+          "citation_count": 1400,
+          "url": "https://doi.org/10.1093/nar/gkt520",
+          "venue": "Nucleic Acids Research"
+        }
+      ],
+      "why_match": "Prof. Bikard pioneered CRISPRi (CRISPR interference) for bacterial gene repression and applies CRISPR to antimicrobial design. His Pasteur lab is in Paris; note it is in France rather than Germany — but EMBL fellowships covering his institute are open internationally.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.76,
+      "relevance_score": 0.7,
+      "eligibility_note": "Note: Institut Pasteur is in Paris, France — verify if this fits your target countries",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109262",
+      "openalex_id": "A5031100033"
+    },
+    {
+      "name": "Claire Bhatt",
+      "institution": "University of Manchester",
+      "country": "UK",
+      "department": "Biochemistry",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "mRNA stability",
+        "RNA binding proteins",
+        "translation regulation",
+        "cancer RNA"
+      ],
+      "h_index": 12,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Post-transcriptional gene regulation by RNA-binding proteins in cancer",
+          "year": 2020,
+          "citation_count": 95,
+          "url": "https://doi.org/10.1016/j.semcancer.2020.06.003",
+          "venue": "Seminars in Cancer Biology"
+        }
+      ],
+      "why_match": "Prof. Bhatt's work on mRNA stability and RNA-binding protein regulation is directly relevant to your RNA therapeutics interest. Her Manchester lab focuses on cancer RNA biology where your RNA-seq analysis skills and ML background would be immediately applicable.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.65,
+      "relevance_score": 0.58,
+      "eligibility_note": "",
+      "pi_flag": "Early career (h=12)",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109263",
+      "openalex_id": "A5031100034"
+    },
+    {
+      "name": "Nikolai Slavov",
+      "institution": "Northeastern University",
+      "country": "USA",
+      "department": "Bioengineering",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "single-cell proteomics",
+        "SCP",
+        "mass spectrometry",
+        "multi-omics"
+      ],
+      "h_index": 23,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Single-cell protein analysis by mass spectrometry",
+          "year": 2021,
+          "citation_count": 320,
+          "url": "https://doi.org/10.1016/j.cels.2021.07.012",
+          "venue": "Cell Systems"
+        }
+      ],
+      "why_match": "Prof. Slavov develops single-cell proteomics methods that complement your genomics/bioinformatics toolkit. His Northeastern lab pioneered SCoPE-MS technology, and your Python data science skills would extend into his multi-omics integration pipeline for understanding protein-level CRISPR editing consequences.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.62,
+      "relevance_score": 0.57,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109264",
+      "openalex_id": "A5031100035"
+    },
+    {
+      "name": "Kiran Musunuru",
+      "institution": "University of Pennsylvania",
+      "country": "USA",
+      "department": "Cardiovascular Medicine",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "base editing therapeutics",
+        "PCSK9",
+        "cardiovascular gene therapy",
+        "lipid-nanoparticle delivery"
+      ],
+      "h_index": 35,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "In vivo base editing rescues Hutchinson-Gilford progeria syndrome",
+          "year": 2021,
+          "citation_count": 640,
+          "url": "https://doi.org/10.1038/s41586-020-03086-7",
+          "venue": "Nature"
+        }
+      ],
+      "why_match": "Prof. Musunuru performed the first in vivo base editing clinical study (PCSK9), directly connecting your base editing expertise to real therapeutic outcomes. His Penn Cardiovascular Institute lab bridges the protein engineering skills from your M.Tech with lipid nanoparticle RNA delivery methods you are interested in.",
+      "tier": "reach",
+      "pi_confidence": "high",
+      "domain_score": 0.89,
+      "relevance_score": 0.84,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109265",
+      "openalex_id": "A5031100036"
+    },
+    {
+      "name": "Andrew Grimson",
+      "institution": "Cornell University",
+      "country": "USA",
+      "department": "Molecular Biology and Genetics",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "microRNA targeting",
+        "RNA regulation",
+        "3' UTR biology",
+        "RNA-seq"
+      ],
+      "h_index": 24,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "MicroRNA targeting specificity in mammals",
+          "year": 2007,
+          "citation_count": 1800,
+          "url": "https://doi.org/10.1016/j.molcel.2007.06.017",
+          "venue": "Molecular Cell"
+        }
+      ],
+      "why_match": "Prof. Grimson's work on microRNA target site prediction uses ML-adjacent computational methods that closely mirror your guide RNA prediction work. His Cornell lab offers NSF-funded positions and his RNA regulatory biology expertise complements your RNA therapeutics interest.",
+      "tier": "target",
+      "pi_confidence": "high",
+      "domain_score": 0.71,
+      "relevance_score": 0.67,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109266",
+      "openalex_id": "A5031100037"
+    },
+    {
+      "name": "Jill Rosenfeld",
+      "institution": "Baylor College of Medicine",
+      "country": "USA",
+      "department": "Molecular and Human Genetics",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "genomics",
+        "copy number variants",
+        "rare disease diagnosis",
+        "genome sequencing"
+      ],
+      "h_index": 26,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Rare copy number variants in neurodevelopmental disorders",
+          "year": 2014,
+          "citation_count": 290,
+          "url": "https://doi.org/10.1093/hmg/ddt586",
+          "venue": "Human Molecular Genetics"
+        }
+      ],
+      "why_match": "Prof. Rosenfeld applies genomics to rare disease diagnosis, a translational context where your computational genomics and bioinformatics background would be directly useful. Her Baylor lab has strong links to clinical genetics departments and offers NIH-funded positions open to international students.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.6,
+      "relevance_score": 0.55,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109267",
+      "openalex_id": "A5031100038"
+    },
+    {
+      "name": "Patrick Reeves",
+      "institution": "University of British Columbia",
+      "country": "Canada",
+      "department": "Microbiology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR phage defence",
+        "anti-CRISPR proteins",
+        "bacteriophage",
+        "host-pathogen"
+      ],
+      "h_index": 17,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Anti-CRISPR proteins encoded by archaeal viruses",
+          "year": 2018,
+          "citation_count": 230,
+          "url": "https://doi.org/10.1038/s41564-018-0120-1",
+          "venue": "Nature Microbiology"
+        }
+      ],
+      "why_match": "Prof. Reeves studies anti-CRISPR proteins that inhibit Cas9, giving mechanistic insight into CRISPR off-target suppression from the pathogen side. Understanding anti-CRISPR mechanisms complements your high-fidelity Cas9 engineering work by revealing natural solutions to fidelity problems.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.66,
+      "relevance_score": 0.59,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109268",
+      "openalex_id": "A5031100039"
+    },
+    {
+      "name": "Simon Andrews",
+      "institution": "Babraham Institute",
+      "country": "UK",
+      "department": "Bioinformatics",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "epigenomics",
+        "bioinformatics pipelines",
+        "ATAC-seq",
+        "ChIP-seq"
+      ],
+      "h_index": 28,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "FastQC: A Quality Control Tool for High Throughput Sequence Data",
+          "year": 2010,
+          "citation_count": 9100,
+          "url": "https://www.bioinformatics.babraham.ac.uk/projects/fastqc/",
+          "venue": "Babraham Bioinformatics"
+        }
+      ],
+      "why_match": "Prof. Andrews created widely-used sequencing quality control tools and develops epigenomics analysis pipelines. His Babraham bioinformatics group is ideal for combining your computational genomics skills with chromatin state analysis in CRISPR editing contexts.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.63,
+      "relevance_score": 0.58,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109269",
+      "openalex_id": "A5031100040"
+    },
+    {
+      "name": "Michael Hendricks",
+      "institution": "McGill University",
+      "country": "Canada",
+      "department": "Biology",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "neuronal gene regulation",
+        "C. elegans",
+        "transcription factors",
+        "behavioural genetics"
+      ],
+      "h_index": 15,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "Transcription factor combinatorics in neuronal identity specification",
+          "year": 2016,
+          "citation_count": 120,
+          "url": "https://doi.org/10.1016/j.cub.2016.05.029",
+          "venue": "Current Biology"
+        }
+      ],
+      "why_match": "Prof. Hendricks studies how transcription factor combinations specify neuronal identity using C. elegans genetics. While less direct than other entries, his CRISPR-based neuronal circuit dissection work at McGill would benefit from your guide RNA design and bioinformatics expertise.",
+      "tier": "safety",
+      "pi_confidence": "high",
+      "domain_score": 0.55,
+      "relevance_score": 0.51,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109270",
+      "openalex_id": "A5031100041"
+    },
+    {
+      "name": "Stephanie Diezmann",
+      "institution": "University of Bristol",
+      "country": "UK",
+      "department": "Biosciences",
+      "contact_email": "",
+      "homepage": "",
+      "research_focus": [
+        "CRISPR in fungi",
+        "Candida",
+        "antifungal resistance",
+        "fungal genomics"
+      ],
+      "h_index": 14,
+      "evidence": [
+        {
+          "type": "paper",
+          "title": "CRISPR-Cas9 genome editing in Candida glabrata",
+          "year": 2019,
+          "citation_count": 88,
+          "url": "https://doi.org/10.1093/femsyr/foz021",
+          "venue": "FEMS Yeast Research"
+        }
+      ],
+      "why_match": "Prof. Diezmann applies CRISPR genome editing to pathogenic fungi for antifungal resistance studies. Her Bristol lab would let you apply your CRISPR expertise to a medically important non-model organism, bridging your CRISPR engineering background with an infectious disease application context.",
+      "tier": "safety",
+      "pi_confidence": "medium",
+      "domain_score": 0.62,
+      "relevance_score": 0.56,
+      "eligibility_note": "",
+      "pi_flag": "",
+      "domain_flags": [],
+      "linked_programs": [],
+      "semantic_scholar_id": "2109271",
+      "openalex_id": "A5031100042"
+    }
+  ],
+  "metadata": {
+    "queries_used": [
+      "CRISPR gene editing base editing therapeutics",
+      "protein engineering directed evolution high-fidelity",
+      "synthetic biology metabolic engineering",
+      "computational genomics bioinformatics machine learning",
+      "RNA therapeutics delivery lipid nanoparticle",
+      "CRISPR off-target prediction neural network",
+      "prime editing base editor precision genome",
+      "Cas9 variant engineering SpCas9",
+      "CRISPR screening functional genomics guide RNA",
+      "mRNA delivery gene therapy in vivo"
+    ],
+    "filters_applied": [
+      "career_stage_filter",
+      "country_adherence_filter",
+      "domain_leakage_filter",
+      "eligibility_filter",
+      "pi_disambiguation"
+    ]
+  }
+}

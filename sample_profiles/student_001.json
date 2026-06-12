@@ -1,0 +1,66 @@
+{
+  "student_id": "student_001",
+  "name": "Priya Sharma",
+  "education": [
+    {
+      "degree": "M.Tech",
+      "field": "Biotechnology",
+      "institution": "IIT Delhi",
+      "country": "India",
+      "graduation_year": 2024,
+      "gpa": "9.1/10",
+      "thesis": "CRISPR-Cas9 mediated gene editing in plant pathogen resistance"
+    },
+    {
+      "degree": "B.Tech",
+      "field": "Biotechnology",
+      "institution": "NIT Trichy",
+      "country": "India",
+      "graduation_year": 2022,
+      "gpa": "8.8/10"
+    }
+  ],
+  "skills": [
+    "CRISPR-Cas9", "Protein engineering", "RNA-seq", "Bioinformatics",
+    "Python", "R", "PyMOL", "Flow cytometry", "Cell culture",
+    "Western blotting", "PCR", "Molecular cloning"
+  ],
+  "projects": [
+    {
+      "title": "Computational prediction of CRISPR off-target sites",
+      "description": "Developed ML pipeline to predict CRISPR off-target editing using graph neural networks",
+      "tools": ["Python", "PyTorch", "BioPython"]
+    },
+    {
+      "title": "Directed evolution of Cas9 variants",
+      "description": "Engineered high-fidelity SpCas9 variants with reduced off-target activity"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Machine learning approaches for CRISPR guide RNA design",
+      "journal": "Nucleic Acids Research",
+      "year": 2023,
+      "type": "journal article"
+    }
+  ],
+  "research_interests": [
+    "CRISPR gene editing and base editing",
+    "Protein engineering and directed evolution",
+    "Synthetic biology and metabolic engineering",
+    "Computational genomics and bioinformatics",
+    "RNA therapeutics and delivery"
+  ],
+  "target_countries": ["USA", "Canada", "UK", "Germany"],
+  "target_intake": {
+    "semester": "Fall",
+    "year": 2025
+  },
+  "intro_call_summary": "Priya is highly motivated with strong wet-lab and computational skills. She wants to work on next-generation CRISPR tools, particularly base editors and prime editors. She's interested in therapeutic applications of gene editing. She mentioned admiring the work of David Liu at Broad Institute, and is open to both bioengineering and biology departments. Funding is a concern — she needs full fellowships. She's NOT interested in purely computational labs, she wants hands-on bench work.",
+  "resume_text": "M.Tech Biotechnology IIT Delhi (9.1/10). Published in Nucleic Acids Research. Expertise in CRISPR-Cas9, protein engineering, ML for genomics. NSS Award for academic excellence. TA for Molecular Biology course 2023. Interned at IGIB Delhi working on base editing screens.",
+  "citizenship": "India",
+  "english_proficiency": {
+    "test": "IELTS",
+    "score": 7.5
+  }
+}
